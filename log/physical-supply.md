@@ -174,3 +174,10 @@ Kpler data reported by The National put Total Hormuz Clearance at 9.25 Mbd in th
 - The Houthi strikes on Ras Tanura, Jazan and Jeddah and the IRGC's unconfirmed mine claims have not yet cut measured strait flows further.
 - A shipping source told CNN that Ras Tanura loadings have been suspended since Nov. 25; no tracker or Aramco statement confirms it, and a seven-day outage there would count as escalated war.
 - No new Kpler Gulf total or East-West/Yanbu reading this week.
+
+## Kpler: Gulf oil exports about 16.0 Mbd in the week to Nov. 25 (Nov 29)
+
+Kpler data cited by CNBC on Nov. 28 put Middle East crude exports at 12.8 Mbd in the week ended Wednesday, Nov. 25, about 24% below a 17 Mbd prewar level, and fuel shipments at 3.2 Mbd, about 49% below 6.3 Mbd. Together that is about 16.0 Mbd of total oil, roughly 69% of the 23.3 Mbd prewar total.
+
+- Against the 9.25 Mbd Hormuz clearance in the seven days to Nov. 24, that leaves roughly 6.7 Mbd leaving by pipelines that skirt the strait, mostly the East-West line to Yanbu.
+- The Houthis now claim an attack on Jeddah port and threaten every Saudi Red Sea port, which puts that pipeline route at risk; no tracker reading on Yanbu loadings has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
