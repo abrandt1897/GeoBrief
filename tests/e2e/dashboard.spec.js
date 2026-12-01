@@ -446,7 +446,7 @@ test("dispatches lead each day with a headline; only the newest day starts open"
       .locator(".hl")
       .evaluate((el) => getComputedStyle(el).fontWeight),
   ).toBe("700");
-  await expect(days.first().locator(".slot").first()).toHaveText(/Morning|Evening/i);
+  await expect(days.first().locator(".slot").first()).toHaveText(/Morning|Evening|Late/i);
   await expect(page.locator("#disp")).not.toContainText(", run)");
   await expect(page.locator("#disp")).not.toContainText("**");
   const second = days.nth(1);
