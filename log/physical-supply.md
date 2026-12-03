@@ -181,3 +181,11 @@ Kpler data cited by CNBC on Nov. 28 put Middle East crude exports at 12.8 Mbd in
 
 - Against the 9.25 Mbd Hormuz clearance in the seven days to Nov. 24, that leaves roughly 6.7 Mbd leaving by pipelines that skirt the strait, mostly the East-West line to Yanbu.
 - The Houthis now claim an attack on Jeddah port and threaten every Saudi Red Sea port, which puts that pipeline route at risk; no tracker reading on Yanbu loadings has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
+
+## Kpler: Gulf crude exports fall to 9.02 Mbd in the week to Nov. 29 (Dec 3)
+
+Kpler data cited by Reuters columnist Clyde Russell on Nov. 30 put Middle East crude exports at 9.02 Mbd in the seven days starting Nov. 23, the weakest since the week of May 25 and 61% below a post-conflict high of 23.29 Mbd in the week of Oct. 12. On the chart's total-oil basis that is an estimated 10.7 Mbd (9.02 x 1.19).
+
+- The figure is preliminary and on a different baseline from Russell's Nov. 24 column, which put the Oct. 12 week at 20.86 Mbd, so it is likely to be revised up as the data firms.
+- There is no Kpler Hormuz clearance figure for the same week yet (the last is 9.25 Mbd in the seven days to Nov. 24), so the pipeline share the chart derives for this week is not reliable until one lands.
+- No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
