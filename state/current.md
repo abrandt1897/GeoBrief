@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-05 (pm run: odds unchanged; UKMTO reports a third Saturday attack, a tanker hit at anchor 10 nm east of Fujairah with three crew hospitalized, and Vanguard identifies the 18 nm tanker as India-flagged; the IRGC navy claims five tankers exploded east of the strait during unauthorized STS transfers, unnamed and above UKMTO's count; four tankers hit at the Fujairah anchorages since Dec 4, none tied to a Saudi relay cargo, so `tw_sts_strike` stays armed and is the main watch; Araghchi at the Doha Forum calls talks the only way out, and the Telegraph says Iran asked UK adviser Jonathan Powell to help restart US talks, which No 10 denies)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-07 (am run: odds unchanged; Seatrade and Vanguard name the tankers hit off the UAE since Dec 4: Vista III (Panama), Desh Viraat (India), Nave Andromeda (Liberia, hit 10 nm east of Fujairah mid-STS or bunkering; Live-AIS says one crewman died) and Alexandra (Hong Kong, 13 nm east of Khor Fakkan); none tied to a Saudi relay cargo, so `tw_sts_strike` stays armed and is the main watch; no new UKMTO warning since Dec 6; Araghchi says Hormuz could reopen within two days if the US meets Iran's seven demands, a restated position, while Trump says he is not seeking a deal)_
 
 ## Canonical Odds (Oct 14)
 
