@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-07 (am run: odds unchanged; Seatrade and Vanguard name the tankers hit off the UAE since Dec 4: Vista III (Panama), Desh Viraat (India), Nave Andromeda (Liberia, hit 10 nm east of Fujairah mid-STS or bunkering; Live-AIS says one crewman died) and Alexandra (Hong Kong, 13 nm east of Khor Fakkan); none tied to a Saudi relay cargo, so `tw_sts_strike` stays armed and is the main watch; no new UKMTO warning since Dec 6; Araghchi says Hormuz could reopen within two days if the US meets Iran's seven demands, a restated position, while Trump says he is not seeking a deal)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-08 (am run: odds unchanged; Qatar blames Iran for the Dec 7 strike on the Nakilat LNG carrier Umm Salal north of Khasab, the first Gulf state to accuse Iran by name over a ship this month, but no Iranian unit claimed that ship and the hit adds to a campaign already priced into limited war; the other Dec 7 strait hit was a Sinokor VLCC; UKMTO 238-26 reports a small craft firing on a cargo ship 103 nm SE of Nishtun, Yemen, outside Bab el-Mandeb, so `tw_bab` stays armed; a White House official says Trump snubbed Netanyahu and has no strike planned in the coming days, while Eslami says Khamenei has not authorized nuclear talks)_
 
 ## Canonical Odds (Oct 14)
 
