@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-08 (am run: odds unchanged; Qatar blames Iran for the Dec 7 strike on the Nakilat LNG carrier Umm Salal north of Khasab, the first Gulf state to accuse Iran by name over a ship this month, but no Iranian unit claimed that ship and the hit adds to a campaign already priced into limited war; the other Dec 7 strait hit was a Sinokor VLCC; UKMTO 238-26 reports a small craft firing on a cargo ship 103 nm SE of Nishtun, Yemen, outside Bab el-Mandeb, so `tw_bab` stays armed; a White House official says Trump snubbed Netanyahu and has no strike planned in the coming days, while Eslami says Khamenei has not authorized nuclear talks)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-09 (am run: odds unchanged; a Houthi projectile hit Riyadh's Kingdom Centre tower and injured 13, a Saudi city target rather than shipping, so `tw_bab` stays armed and no export hub is out; Iran's navy claimed two more unnamed tankers mined east of the strait on Dec 8, unconfirmed and unclaimed by name, so `tw_irgc_claim` does not fire; no new UKMTO warning after 238-26; Kpler revised November Middle East crude exports up to 17.03 Mbd from 15.94, an unplotted monthly figure)_
 
 ## Canonical Odds (Oct 14)
 
