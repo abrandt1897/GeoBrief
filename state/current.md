@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-09 (am run: odds unchanged; a Houthi projectile hit Riyadh's Kingdom Centre tower and injured 13, a Saudi city target rather than shipping, so `tw_bab` stays armed and no export hub is out; Iran's navy claimed two more unnamed tankers mined east of the strait on Dec 8, unconfirmed and unclaimed by name, so `tw_irgc_claim` does not fire; no new UKMTO warning after 238-26; Kpler revised November Middle East crude exports up to 17.03 Mbd from 15.94, an unplotted monthly figure)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-10 (am run: odds unchanged; US officials at CENTCOM's London forum urged shipowners to run more oil through Hormuz and promised better protection for Gulf of Oman ship-to-ship transfers, but no extra cover in the strait; the IRGC navy claimed two unnamed tankers exploded during an STS transfer east of the strait and the regular navy a third mine hit, all unconfirmed with no UKMTO warning since 238-26, so neither `tw_irgc_claim` nor `tw_sts_strike` fires; Trump says the troops can't come home as the Friday funding deadline nears)_
 
 ## Canonical Odds (Oct 14)
 
