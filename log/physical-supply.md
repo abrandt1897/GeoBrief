@@ -189,3 +189,11 @@ Kpler data cited by Reuters columnist Clyde Russell on Nov. 30 put Middle East c
 - The figure is preliminary and on a different baseline from Russell's Nov. 24 column, which put the Oct. 12 week at 20.86 Mbd, so it is likely to be revised up as the data firms.
 - There is no Kpler Hormuz clearance figure for the same week yet (the last is 9.25 Mbd in the seven days to Nov. 24), so the pipeline share the chart derives for this week is not reliable until one lands.
 - No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
+
+## Kpler: Hormuz clearance rises to 10.71 Mbd in the week to Dec. 8 (Dec 11)
+
+Kpler data cited by The National on Dec. 11 put total Hormuz oil clearance at 10.71 Mbd over the seven days to Dec. 8, about 63% of the 17.1 Mbd prewar level and up from 9.0 Mbd in the seven days to Dec. 2.
+
+- The rise came despite the attacks on tankers around the Fujairah and Khor Fakkan anchorages from Dec. 4, which Bloomberg says left at least six tankers idling in the Gulf of Oman and Arabian Sea rather than calling at the Fujairah and Sohar transfer hubs.
+- There is no Kpler Gulf total for the same week yet (the last weekly reading is the 9.02 Mbd crude estimate for the week to Nov. 29), so the derived pipeline share is not reliable until one lands.
+- No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.

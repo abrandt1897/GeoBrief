@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-10 (am run: odds unchanged; US officials at CENTCOM's London forum urged shipowners to run more oil through Hormuz and promised better protection for Gulf of Oman ship-to-ship transfers, but no extra cover in the strait; the IRGC navy claimed two unnamed tankers exploded during an STS transfer east of the strait and the regular navy a third mine hit, all unconfirmed with no UKMTO warning since 238-26, so neither `tw_irgc_claim` nor `tw_sts_strike` fires; Trump says the troops can't come home as the Friday funding deadline nears)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-11 (am run: odds unchanged; Gadi Eisenkot replaced Netanyahu as Israeli prime minister and his government dropped regime change in Iran as an aim, which removes the main voice pressing Trump to strike but confirms rather than changes the low year-end escalation read, since Trump had already said he has no strike plan; Kpler has Hormuz clearance up to 10.71 Mbd in the week to Dec 8; the House passed a fourth, non-binding Iran war powers resolution; UKMTO 239 is a skiff firing on a tanker southwest of Aden, unattributed and with no hit, so `tw_bab` doesn't fire; the IRGC navy's mine claims stay unconfirmed)_
 
 ## Canonical Odds (Oct 14)
 
