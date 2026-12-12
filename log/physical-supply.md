@@ -197,3 +197,11 @@ Kpler data cited by The National on Dec. 11 put total Hormuz oil clearance at 10
 - The rise came despite the attacks on tankers around the Fujairah and Khor Fakkan anchorages from Dec. 4, which Bloomberg says left at least six tankers idling in the Gulf of Oman and Arabian Sea rather than calling at the Fujairah and Sohar transfer hubs.
 - There is no Kpler Gulf total for the same week yet (the last weekly reading is the 9.02 Mbd crude estimate for the week to Nov. 29), so the derived pipeline share is not reliable until one lands.
 - No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
+
+## Kpler: Hormuz clearance 8.96 Mbd in the week to Dec. 9, not 10.71 (Dec 11 evening)
+
+An updated version of The National's Dec. 11 report put Kpler's total Hormuz oil clearance at 8.96 Mbd over the seven days to Dec. 9, 52% of the prewar level. That replaces the 10.71 Mbd (63%) first reported for the seven days to Dec. 8, which is kept in the data as superseded and no longer plotted.
+
+- Flows through the strait are flat at about 9 Mbd, in line with 9.0 Mbd in the seven days to Dec. 2, rather than recovering.
+- There is no Kpler Gulf total for the same week yet (the last weekly reading is the 9.02 Mbd crude estimate for the week to Nov. 29), so the derived pipeline share is not reliable until one lands.
+- No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
