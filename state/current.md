@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-11 (am run: odds unchanged; Gadi Eisenkot replaced Netanyahu as Israeli prime minister and his government dropped regime change in Iran as an aim, which removes the main voice pressing Trump to strike but confirms rather than changes the low year-end escalation read, since Trump had already said he has no strike plan; Kpler has Hormuz clearance up to 10.71 Mbd in the week to Dec 8; the House passed a fourth, non-binding Iran war powers resolution; UKMTO 239 is a skiff firing on a tanker southwest of Aden, unattributed and with no hit, so `tw_bab` doesn't fire; the IRGC navy's mine claims stay unconfirmed)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-12 (am run: odds unchanged; the Houthis added Jeddah port and Riyadh's financial district to their warnings after coalition strikes in Yemen and the coalition intercepted two missiles at Riyadh, still short of the Bab el-Mandeb tripwire; Iran shut offices and schools again to save gas; Brent's February contract fell $5.41 to $84.77 on Friday, $2.23 below the $87 forward sub-band centre, and February JKM $23.145 is $1.86 below its $25 centre, so no shift; no new UKMTO warning or Kpler week)_
 
 ## Canonical Odds (Oct 14)
 
