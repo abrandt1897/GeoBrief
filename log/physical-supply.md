@@ -205,3 +205,11 @@ An updated version of The National's Dec. 11 report put Kpler's total Hormuz oil
 - Flows through the strait are flat at about 9 Mbd, in line with 9.0 Mbd in the seven days to Dec. 2, rather than recovering.
 - There is no Kpler Gulf total for the same week yet (the last weekly reading is the 9.02 Mbd crude estimate for the week to Nov. 29), so the derived pipeline share is not reliable until one lands.
 - No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
+
+## IEA: Gulf exports fell to 17.8 Mbd in November (Dec 12)
+
+The IEA's December Oil Market Report puts Gulf oil exports to world markets at 17.8 Mbd in November, down nearly 1 Mbd from October and 28% below prewar, as attacks on tankers and infrastructure spread.
+
+- Flows through the Strait of Hormuz were broadly steady at 11.8 Mbd, while bypass routes fell 0.88 Mbd to 6.0 Mbd on lower loadings at Fujairah and Ceyhan, so the November drop came from the pipelines and outlets meant to avoid the strait.
+- The IEA's Hormuz figure runs above Kpler's 8–9.4 Mbd weekly clearance readings for November, a difference of basis rather than a contradiction; Kpler's 8.96 Mbd for the seven days to Dec. 9 remains the latest weekly reading.
+- No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
