@@ -213,3 +213,10 @@ The IEA's December Oil Market Report puts Gulf oil exports to world markets at 1
 - Flows through the Strait of Hormuz were broadly steady at 11.8 Mbd, while bypass routes fell 0.88 Mbd to 6.0 Mbd on lower loadings at Fujairah and Ceyhan, so the November drop came from the pipelines and outlets meant to avoid the strait.
 - The IEA's Hormuz figure runs above Kpler's 8–9.4 Mbd weekly clearance readings for November, a difference of basis rather than a contradiction; Kpler's 8.96 Mbd for the seven days to Dec. 9 remains the latest weekly reading.
 - No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
+
+## Dec. 14: Kpler month-to-date Hormuz figure eases (not plotted)
+
+Kpler data cited in a Reuters column put Hormuz flows at 10.5 Mbd so far in December, down from 11.8 Mbd in November, as attacks spread into the Gulf of Oman and ship-to-ship transfers there fell about 2 Mbd from an early-December peak (Commodity Context).
+
+- The column doesn't give the basis (crude or total oil, with or without Iranian cargoes), and its November figure sits well above Kpler's 8–9.4 Mbd weekly clearance readings, so the row is kept as unconfirmed and not plotted.
+- Kpler's 8.96 Mbd for the seven days to Dec. 9 remains the latest weekly reading on the chart; no figure for the week to Dec. 16 has surfaced yet.
