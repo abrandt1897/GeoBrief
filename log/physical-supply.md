@@ -220,3 +220,11 @@ Kpler data cited in a Reuters column put Hormuz flows at 10.5 Mbd so far in Dece
 
 - The column doesn't give the basis (crude or total oil, with or without Iranian cargoes), and its November figure sits well above Kpler's 8–9.4 Mbd weekly clearance readings, so the row is kept as unconfirmed and not plotted.
 - Kpler's 8.96 Mbd for the seven days to Dec. 9 remains the latest weekly reading on the chart; no figure for the week to Dec. 16 has surfaced yet.
+
+## Kpler: regional exports about 73% of prewar in the week to Dec. 14 (Dec 17)
+
+Preliminary Kpler data cited by the Wall Street Journal on Dec. 16 put regional oil exports at about 73% of prewar levels in the week through Monday, Dec. 14, including shipments through alternative routes via the Gulf of Oman and Red Sea. On the 23.3 Mbd prewar total the Journal and CNBC have used for Kpler's series, that is about 17.0 Mbd of total oil.
+
+- That is a little above the 16.0 Mbd (69%) of the week to Nov. 25, so Gulf exports have held up even as Iran's attacks spread to the Fujairah transfer hub and the anchorages off Basra; Bloomberg also reports flows holding steady.
+- There is no Kpler Hormuz figure for the same week, so the derived pipeline share still leans on the 8.96 Mbd Hormuz reading for the seven days to Dec. 9.
+- No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
