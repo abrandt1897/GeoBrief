@@ -228,3 +228,11 @@ Preliminary Kpler data cited by the Wall Street Journal on Dec. 16 put regional 
 - That is a little above the 16.0 Mbd (69%) of the week to Nov. 25, so Gulf exports have held up even as Iran's attacks spread to the Fujairah transfer hub and the anchorages off Basra; Bloomberg also reports flows holding steady.
 - There is no Kpler Hormuz figure for the same week, so the derived pipeline share still leans on the 8.96 Mbd Hormuz reading for the seven days to Dec. 9.
 - No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20.
+
+## Kpler: Gulf exports near prewar in the week to Dec. 7 (Dec 17)
+
+Kpler data cited by Bloomberg on Dec. 17 put total oil exported through Hormuz and the workaround routes at 22.9 Mbd in the seven days to Dec. 7, against a prewar average of 23.3 Mbd, or about 98%.
+
+- That is far above both the 16.0 Mbd of the week to Nov. 25 and the preliminary 73% (about 17.0 Mbd) for the week to Dec. 14, so the weekly series is noisy; Bloomberg notes Kpler often revises its figures higher up to two weeks later, so the Dec. 14 reading may rise.
+- The picture is still of Gulf exports holding up despite record attack days, with Gulf of Oman transfers active (at least 20 tanker pairs on Dec. 15, per Sentinel-1 imagery).
+- No new Kpler Hormuz figure since the 8.96 Mbd for the seven days to Dec. 9, and no East-West or Yanbu reading since Kpler's "under 3 Mbd" note of Nov. 20.
