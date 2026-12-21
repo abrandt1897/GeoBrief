@@ -236,3 +236,11 @@ Kpler data cited by Bloomberg on Dec. 17 put total oil exported through Hormuz a
 - That is far above both the 16.0 Mbd of the week to Nov. 25 and the preliminary 73% (about 17.0 Mbd) for the week to Dec. 14, so the weekly series is noisy; Bloomberg notes Kpler often revises its figures higher up to two weeks later, so the Dec. 14 reading may rise.
 - The picture is still of Gulf exports holding up despite record attack days, with Gulf of Oman transfers active (at least 20 tanker pairs on Dec. 15, per Sentinel-1 imagery).
 - No new Kpler Hormuz figure since the 8.96 Mbd for the seven days to Dec. 9, and no East-West or Yanbu reading since Kpler's "under 3 Mbd" note of Nov. 20.
+
+## Kpler: Hormuz flows 9.9 Mbd in the week to Dec. 16 (Dec 20)
+
+Kpler data cited by AFP on Dec. 19 put oil flows through the Strait of Hormuz at an average 9.9 Mbd between Dec. 10 and 16, around 58% of the prewar level, on the same Total Hormuz Clearance basis as the 17.1 Mbd prewar baseline.
+
+- That is a little above the 8.96 Mbd of the seven days to Dec. 9, so Hormuz flows have held up even through the record attack days of mid-December, when strikes spread to the Fujairah transfer hub and the loading areas off Basra.
+- There is no Kpler Gulf total for the same week; the latest is the preliminary 73% (about 17.0 Mbd) for the week to Dec. 14.
+- No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20, though the Houthis have now declared Saudi Arabia's Red Sea ports targets.
