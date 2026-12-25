@@ -244,3 +244,11 @@ Kpler data cited by AFP on Dec. 19 put oil flows through the Strait of Hormuz at
 - That is a little above the 8.96 Mbd of the seven days to Dec. 9, so Hormuz flows have held up even through the record attack days of mid-December, when strikes spread to the Fujairah transfer hub and the loading areas off Basra.
 - There is no Kpler Gulf total for the same week; the latest is the preliminary 73% (about 17.0 Mbd) for the week to Dec. 14.
 - No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20, though the Houthis have now declared Saudi Arabia's Red Sea ports targets.
+
+## Kpler: Hormuz flows 11.9 Mbd in the week to Dec. 22 (Dec 25)
+
+Kpler data cited by The National on Dec. 25 put total clearance through the Strait of Hormuz at an average 11.9 Mbd in the seven days to Dec. 22, about 70% of the 17.1 Mbd prewar level, the same Total Hormuz Clearance basis as the readings of Dec. 9 and Dec. 16.
+
+- That is up from 9.9 Mbd in Dec. 10–16 and 8.96 Mbd in the week to Dec. 9, so Hormuz flows have risen through a week of attacks off Basra, Khor Fakkan, Sohar and Shinas; Kpler's newest week is its least complete and is usually revised up.
+- There is no Kpler Gulf total for the same week; the latest is the preliminary 73% (about 17.0 Mbd) for the week to Dec. 14.
+- No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20, and the Houthis' claimed hit on a Yanbu refinery tower on Dec. 24 has not been confirmed or tied to a halt in loadings.
