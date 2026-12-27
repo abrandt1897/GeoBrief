@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-26 (pm run: odds unchanged; Iraq on highest alert after Kataib Hezbollah warns residents near the US embassy in Baghdad to leave and threatens Zaidi-linked businesses, then tells fighters to await orders, with no attack, so no tripwire moves; Houthi missile debris kills two in Riyadh; Israel strikes Hezbollah's chief of staff near Beirut (Lebanon, so `tw_israel` stays armed); no new UKMTO warning since 270 and Iran's mine claims still name no ship, so `tw_irgc_claim` stays armed; AAA national $3.35)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-27 (am run: odds unchanged; UKMTO 271: a projectile sets a tanker's upper deck on fire 69 nm NE of Jubail late Dec 26, the second there in two days, and 272, a late report of a tanker hit inbound in the strait on Dec 25, crew safe; neither ship is named, so `tw_saudi_ship` stays armed; Iran's army navy claims two more unnamed tankers mined east of the strait, unconfirmed, so `tw_irgc_claim` stays armed; Houthi drones intercepted over western Saudi Arabia; AAA national $3.34)_
 
 ## Canonical Odds (Oct 14)
 
