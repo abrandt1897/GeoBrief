@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-27 (am run: odds unchanged; UKMTO 271: a projectile sets a tanker's upper deck on fire 69 nm NE of Jubail late Dec 26, the second there in two days, and 272, a late report of a tanker hit inbound in the strait on Dec 25, crew safe; neither ship is named, so `tw_saudi_ship` stays armed; Iran's army navy claims two more unnamed tankers mined east of the strait, unconfirmed, so `tw_irgc_claim` stays armed; Houthi drones intercepted over western Saudi Arabia; AAA national $3.34)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-28 (am run: odds unchanged; Baghaei calls the Vance–Bessent direct-talks message psychological warfare, says Iran told mediators its New York written proposal stands and rejects deferring sanctions and the blockade, a refusal of US sequencing, so `tw_accept` stays armed; Iran's army claims three more tankers mined east of the strait and the IRGC two north of Khasab, unnamed and unconfirmed, so `tw_irgc_claim` stays armed; UKMTO 274, a late report of an outbound tanker hit in the strait on Dec 26, crew safe; US strikes a Havana naval shipyard, Araghchi condemns; AAA national $3.33)_
 
 ## Canonical Odds (Oct 14)
 
