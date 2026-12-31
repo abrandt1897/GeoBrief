@@ -673,6 +673,40 @@ def check_daily_odds(odds: list[Row], events: list[Event]) -> list[str]:
     return missing + [f"odds.csv has {h} rows for {d}, once the horizon resolved; drop them" for d, h in late]
 
 
+# From this date every run reassesses every open forecast (Adam, Dec 31: "updated every single run").
+REASSESS_FROM = "2027-01-01"
+
+
+def check_daily_reassessment(odds: list[Row], forecasts: list[Row], events: list[Event]) -> list[str]:
+    """From REASSESS_FROM, every run day re-forecasts each open forecast and writes reasoned odds rows.
+
+    A value may come out the same after a real reassessment, but it is recorded as that day's row with a note,
+    never carried forward as a copy: odds notes can't be blank or "unchanged", and every forecast still open
+    that day (resolves after it, not resolved, not void) needs a row made that day.
+    """
+    run_days = sorted(
+        {e["date"] for e in events if re.match(r"\((am|pm), run\)", e["text"]) and e["date"] >= REASSESS_FROM}
+    )
+    errors: list[str] = []
+    for d in run_days:
+        copies = sorted(
+            {r["horizon"] for r in odds if r["date"] == d and r["note"].strip().lower() in ("", "unchanged")}
+        )
+        errors += [
+            f"odds.csv {d} {h}: each run reassesses the odds; say why in the note, not 'unchanged'" for h in copies
+        ]
+        made: dict[str, Row] = {}
+        for r in forecasts:
+            if r["made_on"] <= d and (r["id"] not in made or r["made_on"] >= made[r["id"]]["made_on"]):
+                made[r["id"]] = r
+        stale = sorted(fid for fid, r in made.items() if r["made_on"] < d and r["resolves_on"] > d and not r["outcome"])
+        if stale:
+            errors.append(
+                f"forecasts.csv: {d} is a run day but these open forecasts have no row made that day: {stale}"
+            )
+    return errors
+
+
 def check(odds: list[Row], forecasts: list[Row], terms: list[Row], brief: Brief) -> list[str]:
     latest_f = latest_forecasts(forecasts)
     return (
@@ -755,6 +789,7 @@ def main() -> None:
         + check_derived(odds, forecasts, rows("scenarios.csv"), trips)
         + check_bets(brief, trips)
         + check_daily_odds(odds, load_events())
+        + check_daily_reassessment(odds, forecasts, load_events())
     )
     for e in errors:
         print("CHECK FAILED:", e, file=sys.stderr)

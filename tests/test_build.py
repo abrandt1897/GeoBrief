@@ -484,3 +484,18 @@ def test_check_daily_odds_skips_days_before_a_horizon_starts() -> None:
     events: list[build.Event] = [{"date": "2026-11-07", "text": "(am, run) x", "chart": None}]
     odds = [odds_row("2026-11-07", "ye2026", "limited_war", 100)]
     assert build.check_daily_odds(odds, events) == []
+
+
+def test_every_run_from_jan_1_reassesses_odds_and_open_forecasts() -> None:
+    events: list[build.Event] = [{"date": "2027-01-02", "text": "(am, run) x", "chart": None}]
+    odds = [{**odds_row("2027-01-02", "q12027", "limited_war", 100), "note": "held: no new step"}]
+    q1 = {**forecast("q1_gas_nat_400", 18, "2027-01-01"), "resolves_on": "2027-03-31"}
+    done = {**forecast("ye_gas_nat_450", 20, "2026-11-18"), "resolves_on": "2026-12-31", "outcome": "0"}
+    assert build.check_daily_reassessment(odds, [done, q1, {**q1, "made_on": "2027-01-02"}], events) == []
+    stale = build.check_daily_reassessment(odds, [done, q1], events)
+    assert len(stale) == 1 and "q1_gas_nat_400" in stale[0]
+    copied = [{**odds[0], "note": "unchanged"}]
+    assert any("not 'unchanged'" in e for e in build.check_daily_reassessment(copied, [], events))
+    # Before Jan. 1 the old carry-forward rows still pass.
+    old: list[build.Event] = [{"date": "2026-12-30", "text": "(pm, run) y", "chart": None}]
+    assert build.check_daily_reassessment([{**odds[0], "date": "2026-12-30", "note": "unchanged"}], [q1], old) == []
