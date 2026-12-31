@@ -48,7 +48,7 @@ GeoBrief/
 ## Data schemas
 
 **odds.csv** — one row per scenario per update
-`date, horizon (nov3|ye2026|ye2027), scenario, p, note`
+`date, horizon (nov3|ye2026|q12027|ye2027), scenario, p, note`
 
 - Invariant: per date+horizon, p sums to 100 (±1).
 

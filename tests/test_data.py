@@ -39,6 +39,8 @@ SCHEMAS: dict[str, list[str]] = {
         "jkm_nov3",
         "brent_ye",
         "jkm_ye",
+        "brent_q1",
+        "jkm_q1",
         "source",
     ],
     "forecasts.csv": [
@@ -174,6 +176,8 @@ def test_energy_one_row_per_date_and_plausible_prices() -> None:
             ("jkm_nov3", 3, 80),
             ("brent_ye", 30, 250),
             ("jkm_ye", 3, 80),
+            ("brent_q1", 30, 250),
+            ("jkm_q1", 3, 80),
         ):
             if r[col]:
                 assert lo < float(r[col]) < hi, f"{r['date']} {col}={r[col]}"
@@ -280,7 +284,7 @@ def test_current_md_tables_match_latest_odds() -> None:
         "mou_deal": "MOU-style deal",
         "comprehensive_deal": "Comprehensive deal",
     }
-    sections = {"nov3": "### Through Midterms", "ye2026": "### Through Year-End"}
+    sections = {"nov3": "### Through Midterms", "ye2026": "### Through Year-End", "q12027": "### Through Q1 2027"}
     for horizon, head in sections.items():
         body = text.split(head, 1)[1].split("\n### ", 1)[0]
         last = max(r["date"] for r in odds if r["horizon"] == horizon)
@@ -297,7 +301,7 @@ def test_prose_quotes_canonical_deal_and_blink_odds() -> None:
     deal, b10 = brief["deal_p"], brief["blink10"]
     for name in ("state/deal-tracker.md", "skill/SKILL.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
-        want = f"P(deal) ≈ {deal['ye2026']}% by end-2026, {deal['ye2027']}% by end-2027"
+        want = f"P(deal) ≈ {deal['q12027']}% by March 31, {deal['ye2027']}% by end-2027"
         assert want in text, f"{name}: expected {want!r}"
     for name in ("state/taco.md", "skill/SKILL.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
@@ -314,11 +318,11 @@ def test_prose_tripwire_lists_match_the_registry() -> None:
         assert not missing, f"{name} is missing tripwire lines (run build.py --tripwire-lines): {missing}"
 
 
-YE_LINE_IDS = [
-    "ye_gas_nat_lt400", "ye_gas_nat_450", "ye_gas_nat_475", "ye_gas_nat_500",
-    "ye_gas_diesel_lt600", "ye_gas_diesel_650", "ye_gas_diesel_675", "ye_gas_diesel_700",
-    "ye_brent_lt90", "ye_brent_100", "ye_brent_110", "ye_brent_120",
-    "ye_lng_jkm_lt20", "ye_lng_jkm_25", "ye_lng_jkm_28", "ye_lng_jkm_31",
+Q1_LINE_IDS = [
+    "q1_gas_nat_lt325", "q1_gas_nat_350", "q1_gas_nat_375", "q1_gas_nat_400",
+    "q1_gas_diesel_lt425", "q1_gas_diesel_450", "q1_gas_diesel_475", "q1_gas_diesel_500",
+    "q1_brent_lt75", "q1_brent_85", "q1_brent_95", "q1_brent_105",
+    "q1_lng_jkm_lt14", "q1_lng_jkm_17", "q1_lng_jkm_20", "q1_lng_jkm_23",
 ]  # fmt: skip
 
 
@@ -328,9 +332,9 @@ def test_prose_quotes_current_forecasts(name: str) -> None:
     text = (ROOT / name).read_text(encoding="utf-8")
     latest = build.latest_forecasts(load("forecasts.csv"))
     p = {k: f"{float(r['p']):g}" for k, r in latest.items()}
-    lines = re.search(r"\*\*Year-end price lines \(Dec 31[^)]*\):\*\*(.*?)Bands", text)
-    assert lines, f"{name}: no year-end price lines paragraph"
+    lines = re.search(r"\*\*Q1 price lines \(March 31[^)]*\):\*\*(.*?)Bands", text)
+    assert lines, f"{name}: no Q1 price lines paragraph"
     quoted = re.findall(r"~(\d+)%", lines.group(1))
-    assert quoted == [p[k] for k in YE_LINE_IDS], f"{name}: year-end lines {quoted} != forecasts.csv"
-    assert f"War-ending deal: {p['deal_ye2026']}% by end-2026; {p['deal_ye2027']}% by end-2027" in text
-    assert f"P(signed deal by YE) {p['deal_ye2026']}%" in text
+    assert quoted == [p[k] for k in Q1_LINE_IDS], f"{name}: Q1 lines {quoted} != forecasts.csv"
+    assert f"War-ending deal: {p['deal_q12027']}% by March 31; {p['deal_ye2027']}% by end-2027" in text
+    assert f"P(signed deal by March 31) {p['deal_q12027']}%" in text

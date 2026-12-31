@@ -20,7 +20,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import Final, TypedDict, cast
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -28,6 +28,10 @@ DASH = ROOT / "dashboard"
 DIST = DASH / "dist"
 
 Row = dict[str, str]
+
+# The horizon the dashboard's main odds, bets, tripwires and price ranges track: end of Q1 2027 since the
+# year-end set resolved on Dec. 31, 2026.
+LIVE: Final = "q12027"
 
 
 class Blink10(TypedDict):
@@ -38,7 +42,7 @@ class Blink10(TypedDict):
 
 
 class DealP(TypedDict):
-    ye2026: float
+    q12027: float
     ye2027: float
 
 
@@ -222,21 +226,26 @@ def latest_odds(odds: list[Row], horizon: str) -> dict[str, float]:
 
 
 def check_deal(odds: list[Row], latest_f: dict[str, Row], terms: list[Row], brief: Brief) -> list[str]:
-    """Per horizon: comprehensive <= P(signed deal) <= MOU-style + comprehensive; nuclear deal fits inside both."""
+    """Per horizon: comprehensive <= P(signed deal) <= MOU-style + comprehensive; nuclear deal fits inside both.
+
+    The live horizon is end of Q1 2027 (q12027) since the year-end set resolved on Dec. 31, 2026.
+    """
     errors = check_deal_2027(odds, latest_f, brief)
-    ye = latest_odds(odds, "ye2026")
-    if "comprehensive_deal" not in ye or "mou_deal" not in ye:
+    q1 = latest_odds(odds, LIVE)
+    if "comprehensive_deal" not in q1 or "mou_deal" not in q1:
         return errors
-    comp, mou = ye["comprehensive_deal"], ye["mou_deal"]
-    deal = float(brief["deal_p"]["ye2026"])
-    if "deal_ye2026" in latest_f and float(latest_f["deal_ye2026"]["p"]) != deal:
-        errors.append(f"YE deal mismatch: forecasts.csv {latest_f['deal_ye2026']['p']} vs brief.json {deal:g}")
+    comp, mou = q1["comprehensive_deal"], q1["mou_deal"]
+    deal = float(brief["deal_p"][LIVE])
+    fid = f"deal_{LIVE}"
+    if fid in latest_f and float(latest_f[fid]["p"]) != deal:
+        errors.append(f"Q1 deal mismatch: forecasts.csv {latest_f[fid]['p']} vs brief.json {deal:g}")
     if not comp - 0.5 <= deal <= comp + mou + 0.5:
-        errors.append(f"P(signed deal by YE) {deal:g} outside comprehensive {comp:g} .. MOU + comp. {comp + mou:g}")
-    if "nuke_deal_2026" in latest_f:
-        nuke = float(latest_f["nuke_deal_2026"]["p"])
+        errors.append(f"P(signed deal by Mar 31) {deal:g} outside comprehensive {comp:g} .. MOU + comp. {comp + mou:g}")
+    nuke_f = latest_f.get("nuke_deal_2026")
+    if nuke_f and not nuke_f["outcome"]:
+        nuke = float(nuke_f["p"])
         if nuke > comp + 0.5:
-            errors.append(f"P(nuclear deal) {nuke:g} > YE comprehensive deal {comp:g}")
+            errors.append(f"P(nuclear deal) {nuke:g} > Q1 comprehensive deal {comp:g}")
         iaea = next((float(t["p"]) for t in terms if t["rubio"] == "1"), None)
         if iaea is not None and nuke > deal * iaea / 100 + 0.5:
             errors.append(f"P(nuclear deal) {nuke:g} > P(deal) x P(IAEA term) = {deal * iaea / 100:.1f}")
@@ -244,14 +253,14 @@ def check_deal(odds: list[Row], latest_f: dict[str, Row], terms: list[Row], brie
 
 
 def check_deal_2027(odds: list[Row], latest_f: dict[str, Row], brief: Brief) -> list[str]:
-    """End-2027: the same bounds on P(signed deal by end-2027), and a deal by 2027 is at least as likely as by 2026."""
+    """End-2027: the same bounds on P(signed deal by end-2027), and a deal by 2027 is at least as likely as by Q1."""
     ye = latest_odds(odds, "ye2027")
     deal = float(brief["deal_p"]["ye2027"])
     errors: list[str] = []
     if "deal_ye2027" in latest_f and float(latest_f["deal_ye2027"]["p"]) != deal:
         errors.append(f"2027 deal mismatch: forecasts.csv {latest_f['deal_ye2027']['p']} vs brief.json {deal:g}")
-    if deal < float(brief["deal_p"]["ye2026"]):
-        errors.append(f"P(signed deal by end-2027) {deal:g} < by end-2026 {brief['deal_p']['ye2026']:g}")
+    if deal < float(brief["deal_p"][LIVE]):
+        errors.append(f"P(signed deal by end-2027) {deal:g} < by Mar 31 {brief['deal_p'][LIVE]:g}")
     if "comprehensive_deal" in ye and "mou_deal" in ye:
         comp, mou = ye["comprehensive_deal"], ye["mou_deal"]
         if not comp - 0.5 <= deal <= comp + mou + 0.5:
@@ -307,7 +316,8 @@ def p_at_least(segs: list[tuple[float, float, float]], x: float) -> float:
 # Forecast id -> (scenarios.csv band column, ">=" or "<", threshold).
 # NYC metro lines use the national gas band plus the NYC premium (see nyc_premium).
 # Each non-NYC line has a year-end twin, ye_<id>, with the same threshold, resolving on Dec. 31 against the ye2026
-# odds and bands (see price_horizon).
+# odds and bands (see price_horizon). The end-of-Q1 lines, q1_<id>, have their own thresholds (prices had moved far
+# from the Nov. 3 ladder by Dec. 31) and resolve on March 31, 2027 against the q12027 odds and bands.
 PRICE_LINES: dict[str, tuple[str, str, float]] = {
     "gas_nat_lt400": ("gas_band", "<", 4.00),
     "gas_nat_450": ("gas_band", ">=", 4.50),
@@ -329,11 +339,29 @@ PRICE_LINES: dict[str, tuple[str, str, float]] = {
     "lng_jkm_31": ("lng_band", ">=", 31),
 }
 PRICE_LINES |= {f"ye_{fid}": line for fid, line in PRICE_LINES.items() if not fid.startswith("gas_nyc_")}
+PRICE_LINES |= {
+    "q1_gas_nat_lt325": ("gas_band", "<", 3.25),
+    "q1_gas_nat_350": ("gas_band", ">=", 3.50),
+    "q1_gas_nat_375": ("gas_band", ">=", 3.75),
+    "q1_gas_nat_400": ("gas_band", ">=", 4.00),
+    "q1_gas_diesel_lt425": ("diesel_band", "<", 4.25),
+    "q1_gas_diesel_450": ("diesel_band", ">=", 4.50),
+    "q1_gas_diesel_475": ("diesel_band", ">=", 4.75),
+    "q1_gas_diesel_500": ("diesel_band", ">=", 5.00),
+    "q1_brent_lt75": ("brent_band", "<", 75),
+    "q1_brent_85": ("brent_band", ">=", 85),
+    "q1_brent_95": ("brent_band", ">=", 95),
+    "q1_brent_105": ("brent_band", ">=", 105),
+    "q1_lng_jkm_lt14": ("lng_band", "<", 14),
+    "q1_lng_jkm_17": ("lng_band", ">=", 17),
+    "q1_lng_jkm_20": ("lng_band", ">=", 20),
+    "q1_lng_jkm_23": ("lng_band", ">=", 23),
+}
 
 
 def price_horizon(fid: str) -> str:
-    """The odds horizon a price line resolves on: ye2026 for ye_*, else nov3."""
-    return "ye2026" if fid.startswith("ye_") else "nov3"
+    """The odds horizon a price line resolves on: q12027 for q1_*, ye2026 for ye_*, else nov3."""
+    return "q12027" if fid.startswith("q1_") else "ye2026" if fid.startswith("ye_") else "nov3"
 
 
 def nyc_premium(gas: list[Row]) -> float:
@@ -470,7 +498,7 @@ def check_tripwires(odds: list[Row], latest_f: dict[str, Row], trips: list[Row])
             if resolved_target(latest_f, key):
                 errors.append(
                     f"tripwires.csv {t['id']}: target {key} has resolved; "
-                    "move it to the year-end horizon or expire the tripwire"
+                    "move it to the end-of-Q1 horizon (q12027) or expire the tripwire"
                 )
             elif cur is None or val is None:
                 errors.append(f"tripwires.csv {t['id']}: unknown target {key}")
@@ -496,6 +524,14 @@ TARGET_LABELS = {
     "ye_gas_nat_450": "YE gas ≥$4.50",
     "ye_gas_nat_475": "YE gas ≥$4.75",
     "ye_brent_100": "YE Brent (Feb.) ≥$100",
+    "deal_q12027": "Q1 deal",
+    "q12027:escalated_war": "Q1 escalated",
+    "q12027:comprehensive_deal": "Q1 comprehensive",
+    "q12027:mou_deal": "Q1 MOU-style",
+    "q1_gas_nat_375": "Q1 gas ≥$3.75",
+    "q1_gas_nat_400": "Q1 gas ≥$4.00",
+    "q1_brent_95": "Q1 Brent (May) ≥$95",
+    "q1_brent_105": "Q1 Brent (May) ≥$105",
 }
 
 
@@ -614,9 +650,9 @@ def check_headlines(events: list[Event], headlines: list[Row]) -> list[str]:
 
 
 # The day each odds horizon resolves. Runs before it add a row set every day; none are added after it.
-HORIZON_ENDS = {"nov3": "2026-11-03", "ye2026": "2026-12-31", "ye2027": "2027-12-31"}
+HORIZON_ENDS = {"nov3": "2026-11-03", "ye2026": "2026-12-31", "q12027": "2027-03-31", "ye2027": "2027-12-31"}
 # A horizon added later starts on the day its first row set was written; run days before that need no rows.
-HORIZON_STARTS = {"ye2027": "2026-11-08"}
+HORIZON_STARTS = {"ye2027": "2026-11-08", "q12027": "2027-01-01"}
 
 
 def check_daily_odds(odds: list[Row], events: list[Event]) -> list[str]:

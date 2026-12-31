@@ -17,7 +17,7 @@
 /** @typedef {{ date: string, label: string }} SupplyEvent */
 /** @typedef {{ title: string, lead: string, more: string }} SupplyNote */
 /** A day odds moved because a scenario definition changed, not because of news. */
-/** @typedef {{ date: string, horizon: "nov3" | "ye2026" | "ye2027" | "all", note: string }} Rescore */
+/** @typedef {{ date: string, horizon: "nov3" | "ye2026" | "q12027" | "ye2027" | "all", note: string }} Rescore */
 /**
  * @typedef {object} Brief
  * @property {string} updated
@@ -25,7 +25,7 @@
  * @property {string} status
  * @property {Bet[]} bets
  * @property {{ blink: number, no_blink: number, unresolved: number, rubio_met: number }} blink10
- * @property {{ ye2026: number, ye2027: number }} deal_p
+ * @property {{ q12027: number, ye2027: number }} deal_p
  * @property {string} election_day
  */
 /**
@@ -138,6 +138,12 @@
   const GROUP_ORDER = ["limited_war", "escalated_war", "mou_deal", "comprehensive_deal"];
   const election = D.brief.election_day;
   const WAR_START = "2026-02-28";
+  // The horizon the main odds, bets, tripwires and price ranges track: end of Q1 2027, since the year-end set
+  // resolved on Dec. 31, 2026 (as Nov. 3 did before it).
+  const LIVE = "q12027";
+  const LIVE_END = "2027-03-31";
+  const LIVE_BY = "March 31";
+  const YE_END = "2026-12-31";
 
   // ---------- data shaping ----------
   /** @type {Map<string, Scenario>} */
@@ -159,10 +165,11 @@
   };
   const nov = byDate("nov3");
   const ye = byDate("ye2026");
+  const q1 = byDate(LIVE);
   const ye27 = byDate("ye2027");
   const latestNov = nov[nov.length - 1];
-  const latestYe = ye[ye.length - 1];
-  if (!latestNov || !latestYe) throw new Error("odds.csv has no nov3 or ye2026 rows");
+  const latestQ1 = q1[q1.length - 1];
+  if (!latestNov || !latestQ1) throw new Error("odds.csv has no nov3 or q12027 rows");
   const RESCORES = D.rescores ?? [];
   /** Re-scores that apply to one horizon. @param {string} horizon @returns {Rescore[]} */
   const rescoresFor = (horizon) => RESCORES.filter((r) => r.horizon === horizon || r.horizon === "all");
@@ -259,7 +266,7 @@
       const ms = `${y}-${String(m + 1).padStart(2, "0")}-01`;
       if (day(ms) > x1) break;
       h += `<line x1="${X(ms)}" x2="${X(ms)}" y1="${T}" y2="${B}" style="stroke:var(--bg)" stroke-width="1.5"/>`;
-      h += `<text x="${X(ms)}" y="${B + 24}" font-size="13" text-anchor="middle" style="fill:var(--muted)">${MO_SHORT[m] ?? ""}</text>`;
+      h += `<text x="${X(ms)}" y="${B + 24}" font-size="13" text-anchor="middle" style="fill:var(--muted)">${m === 0 && y > d0.getUTCFullYear() ? y : (MO_SHORT[m] ?? "")}</text>`;
       m++;
     }
     const endMark = o.endMark === undefined ? "Election Day" : o.endMark;
@@ -448,8 +455,7 @@
   }
 
   // ---------- panels ----------
-  const latest = latestNov;
-  const latestYeRow = latestYe;
+  const liveRow = latestQ1;
 
   /**
    * Scenario-odds line chart for one horizon: one line per scenario.
@@ -516,19 +522,20 @@
    * @property {number} dp decimals for prices
    * @property {number} [step] y-axis step; omitted = 25¢ or 50¢ by range
    * @property {[string, number, [string, number][]]} buckets "<" forecast id, its price, then ">=" ids and prices
-   *   (the Nov. 3 ids; the chart shows their year-end twins, ye_<id>)
+   *   (the Nov. 3 ids; their year-end twins are ye_<id>, scored on the Calibration tab)
+   * @property {[string, number, [string, number][]]} q1 the end-of-Q1 ladder the chart shows (q1_ ids, own thresholds)
    * @property {string} note
    */
   /** @param {(r: GasRow) => number | null} get @param {string} name @returns {FuelLine[]} */
   const gasLine = (get, name) => [{ name, color: "--fg", pts: readings(gasRows, get) }];
   const BANDS_NOTE =
-    "Bars right of Dec. 31 are the price ranges under the chart, drawn against the price axis; each range has its own colour and bar width is proportional to its probability. The ranges don’t overlap, so they sum to 100%.";
+    "Bars right of March 31 are the price ranges under the chart, drawn against the price axis; each range has its own colour and bar width is proportional to its probability. The ranges don’t overlap, so they sum to 100%.";
   /** @type {Record<Fuel, FuelCfg>} */
   const FUELS = {
     gas: {
       label: "Gas",
       unit: "AAA national regular, $ per gallon",
-      chartLabel: "AAA national regular gas prices with year-end price-range odds",
+      chartLabel: "AAA national regular gas prices with end-of-March price-range odds",
       lines: () => gasLine((r) => r.nat_regular, "Regular"),
       band: (sc) => sc.gas_band,
       dp: 2,
@@ -541,12 +548,21 @@
           ["gas_nat_500", 5],
         ],
       ],
-      note: `${BANDS_NOTE} The status quo is centred on January RBOB gasoline futures plus the usual retail spread, which bakes in the cheaper winter blend. Before Oct. 4 the series is backfilled from archived AAA pages, AAA’s weekly posts and news reports quoting AAA. Hover or tap to read any day.`,
+      q1: [
+        "q1_gas_nat_lt325",
+        3.25,
+        [
+          ["q1_gas_nat_350", 3.5],
+          ["q1_gas_nat_375", 3.75],
+          ["q1_gas_nat_400", 4],
+        ],
+      ],
+      note: `${BANDS_NOTE} The status quo is centred on April RBOB gasoline futures plus the usual retail spread, which bakes in the switch to summer blend. Before Oct. 4 the series is backfilled from archived AAA pages, AAA’s weekly posts and news reports quoting AAA. Hover or tap to read any day.`,
     },
     diesel: {
       label: "Diesel",
       unit: "AAA national diesel, $ per gallon",
-      chartLabel: "AAA national diesel prices with year-end price-range odds",
+      chartLabel: "AAA national diesel prices with end-of-March price-range odds",
       lines: () => gasLine((r) => r.nat_diesel, "Diesel"),
       band: (sc) => sc.diesel_band,
       dp: 2,
@@ -559,12 +575,21 @@
           ["gas_diesel_700", 7],
         ],
       ],
-      note: `${BANDS_NOTE} The status quo is centred on January ULSD (heating oil) futures plus the usual retail spread. Before Oct. 4 the series is backfilled from archived AAA pages, AAA’s weekly posts and news reports quoting AAA. Hover or tap to read any day.`,
+      q1: [
+        "q1_gas_diesel_lt425",
+        4.25,
+        [
+          ["q1_gas_diesel_450", 4.5],
+          ["q1_gas_diesel_475", 4.75],
+          ["q1_gas_diesel_500", 5],
+        ],
+      ],
+      note: `${BANDS_NOTE} The status quo is centred on April ULSD (heating oil) futures plus the retail spread. Before Oct. 4 the series is backfilled from archived AAA pages, AAA’s weekly posts and news reports quoting AAA. Hover or tap to read any day.`,
     },
     brent: {
       label: "Brent",
       unit: "Brent daily close, front-month futures (Trading Economics), $ per barrel",
-      chartLabel: "Brent crude daily prices with year-end price-range odds",
+      chartLabel: "Brent crude daily prices with end-of-March price-range odds",
       lines: () => [{ name: "Brent", color: "--fg", pts: readings(enRows, (r) => r.brent_front) }],
       band: (sc) => sc.brent_band,
       dp: 2,
@@ -578,12 +603,21 @@
           ["brent_120", 120],
         ],
       ],
-      note: `${BANDS_NOTE} The line is the daily close of the front-month future as Trading Economics shows it, the price most headlines quote; it steps when the contract rolls at each month end. Bands and ranges are for the February contract, which becomes the front month on Dec. 1 and settles on Dec. 31.`,
+      q1: [
+        "q1_brent_lt75",
+        75,
+        [
+          ["q1_brent_85", 85],
+          ["q1_brent_95", 95],
+          ["q1_brent_105", 105],
+        ],
+      ],
+      note: `${BANDS_NOTE} The line is the daily close of the front-month future as Trading Economics shows it, the price most headlines quote; it steps when the contract rolls at each month end. Bands and ranges are for the May contract, which becomes the front month on March 1 and settles on March 31.`,
     },
     lng: {
       label: "LNG",
       unit: "Asian LNG daily close, Platts JKM front month, $ per million Btu",
-      chartLabel: "JKM Asian LNG prices with year-end price-range odds",
+      chartLabel: "JKM Asian LNG prices with end-of-March price-range odds",
       lines: () => [{ name: "JKM", color: "--fg", pts: readings(enRows, (r) => r.jkm_front) }],
       band: (sc) => sc.lng_band,
       dp: 2,
@@ -597,7 +631,16 @@
           ["lng_jkm_31", 31],
         ],
       ],
-      note: `${BANDS_NOTE} JKM is the Asian spot LNG benchmark and the one most exposed to Hormuz, since Qatar ships about a fifth of the world’s LNG through it. The line is the daily close of the front-month future, so it steps when the contract rolls mid-month. Bands and ranges are for the February contract, the front month on Dec. 31.`,
+      q1: [
+        "q1_lng_jkm_lt14",
+        14,
+        [
+          ["q1_lng_jkm_17", 17],
+          ["q1_lng_jkm_20", 20],
+          ["q1_lng_jkm_23", 23],
+        ],
+      ],
+      note: `${BANDS_NOTE} JKM is the Asian spot LNG benchmark and the one most exposed to Hormuz, since Qatar ships about a fifth of the world’s LNG through it. The line is the daily close of the front-month future, so it steps when the contract rolls mid-month. Bands and ranges are for the May contract, the front month on March 31 after April expires mid-March.`,
     },
   };
   /** @type {Fuel} */
@@ -606,11 +649,11 @@
   /** @param {HTMLElement} el */
   function gasPanel(el) {
     const cfg = FUELS[gasFuel];
-    const horizonEnd = `${election.slice(0, 4)}-12-31`;
+    const horizonEnd = LIVE_END;
     const lines = cfg.lines();
     const allDates = [...new Set(lines.flatMap((l) => l.pts.map((r) => r.date)))].sort();
-    const lastDate = allDates[allDates.length - 1] ?? latest.date;
-    const start = `${lastDate.slice(0, 4)}-01-01`;
+    // From the start of 2026, so the war's whole price history stays in view through Q1 2027.
+    const start = "2026-01-01";
     const dates = allDates.filter((d) => d >= start);
     /** @param {number} v */
     const money = (v) => `$${v.toFixed(cfg.dp)}`;
@@ -622,16 +665,14 @@
       ...(l.dash ? { dash: l.dash } : {}),
       points: l.pts.filter((r) => r.date >= start).map((r) => ({ d: r.date, v: r.v })),
     }));
-    /** @type {FuelCfg["buckets"]} */
-    const buckets = yeBuckets(cfg.buckets);
-    const [ltId, low, ge] = buckets;
+    const [ltId, low, ge] = cfg.q1;
     const cuts = [low, ...ge.map(([, t]) => t)];
     const top = cuts[cuts.length - 1] ?? low;
     const linePts = series.flatMap((x) => x.points.flatMap((pt) => (pt.v == null ? [] : [pt.v])));
     const span = Math.max(...linePts, top) - Math.min(...linePts, low);
     const step = cfg.step ?? (span > 2.5 ? 0.5 : 0.25);
-    const scen = Object.keys(latestYeRow.v).flatMap((k) => {
-      const sc = meta.get(`ye2026:${k}`);
+    const scen = Object.keys(liveRow.v).flatMap((k) => {
+      const sc = meta.get(`${LIVE}:${k}`);
       const nums = (sc ? cfg.band(sc) : "").split("|").flatMap((part) => {
         const [lo, hi] = (part.split(":")[0] ?? "").split("-").map(Number);
         return lo == null || hi == null || Number.isNaN(lo) || Number.isNaN(hi) ? [] : [{ lo, hi }];
@@ -672,7 +713,7 @@
         .join("")}</div><div style="font-size:13px" class="muted">${esc(cfg.unit)}</div></div>` +
       legend +
       '<div class="chart" style="margin-top:30px"></div>' +
-      priceBuckets(ltId, low, ge, fmtCut, "Dec. 31") +
+      priceBuckets(ltId, low, ge, fmtCut, LIVE_BY) +
       `<div class="note">${esc(cfg.note)}</div>`;
     for (const k of ids) {
       $(`seg-${k}`).onclick = () => {
@@ -684,7 +725,7 @@
       label: cfg.chartLabel,
       start,
       end: horizonEnd,
-      endMark: "Dec. 31",
+      endMark: LIVE_BY,
       dates,
       series,
       yMin,
@@ -698,7 +739,7 @@
   }
 
   /**
-   * A fuel's ladder with its year-end twins' ids (ye_<id>), which the chart shows now that Nov. 3 has resolved.
+   * A fuel's ladder with its year-end twins' ids (ye_<id>), resolved on Dec. 31 and scored on the Calibration tab.
    * @param {FuelCfg["buckets"]} b @returns {FuelCfg["buckets"]}
    */
   const yeBuckets = (b) => [`ye_${b[0]}`, b[1], b[2].map(([id, t]) => [`ye_${id}`, t])];
@@ -707,7 +748,7 @@
   const RANGE_COLORS = ["--calm-dark", "--calm-light", "--limbo", "--war-light", "--war-dark"];
 
   /**
-   * Bars right of Dec. 31, one per price range under the chart, spanning that range on the price axis,
+   * Bars right of the horizon's end, one per price range under the chart, spanning that range on the price axis,
    * each in its own colour, with width proportional to the range's probability.
    * @param {string} ltId @param {number[]} cuts low, then each threshold, ascending
    * @param {[string, number][]} ge @param {number[]} outer axis ends of the open-ended ranges
@@ -721,7 +762,7 @@
     const probs = ladderProbs(lt.p, /** @type {number[]} */ (ps));
     const labels = bucketLabels(cuts[0] ?? 0, cuts.slice(1), f);
     const edges = [outer[0] ?? 0, ...cuts, outer[1] ?? 0];
-    // Width fits the 92-unit gutter right of Dec. 31 (100% -> 88).
+    // Width fits the 92-unit gutter right of the horizon's end (100% -> 88).
     return probs.map((p, i) => ({
       lo: edges[i] ?? 0,
       hi: edges[i + 1] ?? 0,
@@ -932,7 +973,7 @@
     const P = (d) => 2 + ((Math.min(day(d), e) - s) / (e - s)) * 96;
     const tops = [8, 150, 38, 176];
     let h =
-      '<div class="timeline" role="img" aria-label="Timeline of US threats since April: blinks, one non-blink, and Blink 10 pending"><div class="axis"></div>';
+      '<div class="timeline" role="img" aria-label="Timeline of US threats since April: blinks and one non-blink"><div class="axis"></div>';
     D.blinks.forEach((b, i) => {
       if (b.type === "non_blink") {
         h += `<div class="band" style="left:${P(b.date)}%;width:${P(b.end_date) - P(b.date)}%"></div>`;
@@ -945,9 +986,11 @@
       const shift = pos < 10 ? -15 : pos > 90 ? -85 : -50;
       h += `<div class="${cls}" style="left:${pos}%;top:${tops[i % 4] ?? 8}px;transform:translateX(${shift}%)">${esc(b.label)}</div>`;
     });
-    for (let m = 3; m <= 11; m++) {
-      const ms = `2026-${String(m + 1).padStart(2, "0")}-01`;
-      if (day(ms) <= e) h += `<div class="mo" style="left:${P(ms)}%">${MO_SHORT[m] ?? ""}</div>`;
+    for (let i = 3; ; i++) {
+      const m = i % 12;
+      const ms = `${2026 + Math.floor(i / 12)}-${String(m + 1).padStart(2, "0")}-01`;
+      if (day(ms) > e) break;
+      h += `<div class="mo" style="left:${P(ms)}%">${MO_SHORT[m] ?? ""}</div>`;
     }
     h += "</div>";
     const nb = D.blinks.filter((b) => b.type === "blink").length;
@@ -1009,17 +1052,17 @@
       )
       .join(
         "",
-      )}<div class="note" style="margin-top:8px">Probability that each term is in a deal, if there is one. P(deal) is ${D.brief.deal_p.ye2026}% by end-2026 and ${D.brief.deal_p.ye2027}% by end-2027. Green marks Rubio’s three terms.</div></div>`;
+      )}<div class="note" style="margin-top:8px">Probability that each term is in a deal, if there is one. P(deal) is ${D.brief.deal_p.q12027}% by March 31 and ${D.brief.deal_p.ye2027}% by end-2027. Green marks Rubio’s three terms.</div></div>`;
   }
 
-  /** Scenario odds through Dec. 31, the live horizon since Nov. 3 resolved. @param {HTMLElement} el */
+  /** Scenario odds through March 31, 2027, the live horizon since the year-end set resolved. @param {HTMLElement} el */
   function oddsPanel(el) {
     scenarioChart(el, {
-      horizon: "ye2026",
-      rows: ye,
-      end: `${latestYeRow.date.slice(0, 4)}-12-31`,
-      endMark: "Dec. 31",
-      byLabel: "Dec. 31",
+      horizon: LIVE,
+      rows: q1,
+      end: LIVE_END,
+      endMark: LIVE_BY,
+      byLabel: LIVE_BY,
     });
   }
 
@@ -1074,7 +1117,7 @@
   const forecastGroups = (byId) => {
     const ladders = [
       ...Object.values(FUELS).flatMap((f) =>
-        [f.buckets, yeBuckets(f.buckets)].map((b) =>
+        [f.buckets, yeBuckets(f.buckets), f.q1].map((b) =>
           ladder(
             b[0],
             b[2].map(([id]) => id),
@@ -1196,12 +1239,25 @@
     });
   }
 
+  /** @typedef {[string, string | null, string[], number[], number | undefined, number]} ScoreLadder question, "<" id, "≥" ids, thresholds, reading, decimals */
   /**
-   * The Nov. 3 scorecard: every question that resolved on Election Day, what happened, the last odds GeoBrief gave
-   * that outcome and its time-averaged Brier score (from scoredForecasts), under the final Nov. 3 odds chart.
-   * @param {HTMLElement} el
+   * @typedef {object} ScorecardCfg
+   * @property {string} horizon odds horizon (scen_<horizon>_<scenario> ids)
+   * @property {string} end the date its questions resolved on
+   * @property {string} title
+   * @property {string} intro the note under the title, before the average Brier score
+   * @property {(gas: (get: (r: GasRow) => number | null) => number | undefined, en: (get: (r: EnergyRow) => number | null) => number | undefined) => ScoreLadder[]} ladders
+   * @property {DateRow[]} rows the horizon's odds history, for the final odds chart
+   * @property {string} endMark
+   * @property {string} byLabel
+   * @property {string[]} [skip] forecast ids left off the list (e.g. the mirror halves of a yes/no set)
    */
-  function nov3Scorecard(el) {
+  /**
+   * A horizon's scorecard: every question that resolved on its end date, what happened, the last odds GeoBrief gave
+   * that outcome and its time-averaged Brier score (from scoredForecasts), under the horizon's final odds chart.
+   * @param {HTMLElement} el @param {ScorecardCfg} cfg
+   */
+  function scorecard(el, cfg) {
     const byId = forecastsById();
     /** @param {string} id @returns {Forecast | undefined} */
     const last = (id) => {
@@ -1210,34 +1266,28 @@
     };
     const resolved = (/** @type {string} */ id) => {
       const f = last(id);
-      return f && f.resolves_on === election && (f.outcome === 0 || f.outcome === 1) ? f : undefined;
+      return f && f.resolves_on === cfg.end && (f.outcome === 0 || f.outcome === 1) ? f : undefined;
     };
     const brier = new Map(scoredForecasts().map((f) => [f.id, f.brier]));
     /** @type {{ q: string, result: string, p: number, key: string }[]} */
     const rows = [];
-    const scen = GROUP_ORDER.map((k) => resolved(`scen_nov3_${k}`));
+    const scenKey = `scen_${cfg.horizon}`;
+    const scen = GROUP_ORDER.map((k) => resolved(`${scenKey}_${k}`));
     const hit = scen.findIndex((f) => f?.outcome === 1);
     const hitF = scen[hit];
     const hitK = GROUP_ORDER[hit];
-    if (hitF && hitK) rows.push({ q: "Scenario in force", result: GROUP_NAMES[hitK], p: hitF.p, key: "scen_nov3" });
+    if (hitF && hitK) rows.push({ q: "Scenario in force", result: GROUP_NAMES[hitK], p: hitF.p, key: scenKey });
     /** @param {(r: GasRow) => number | null} get */
     const gasOn = (get) =>
       readings(gasRows, get)
-        .filter((r) => r.date <= election)
+        .filter((r) => r.date <= cfg.end)
         .pop()?.v;
     /** @param {(r: EnergyRow) => number | null} get */
     const enOn = (get) =>
       readings(enRows, get)
-        .filter((r) => r.date <= election)
+        .filter((r) => r.date <= cfg.end)
         .pop()?.v;
-    /** @type {[string, string | null, string[], number[], number | undefined, number][]} question, "<" id, "≥" ids, thresholds, reading, decimals */
-    const ladders = [
-      ["Gas, AAA national regular", "gas_nat_lt400", ["gas_nat_450", "gas_nat_475", "gas_nat_500"], [4, 4.5, 4.75, 5], gasOn((r) => r.nat_regular), 2],
-      ["Gas, AAA NYC metro regular", null, ["gas_nyc_475", "gas_nyc_500"], [4.75, 5], gasOn((r) => r.nyc_regular), 2],
-      ["Diesel, AAA national", "gas_diesel_lt600", ["gas_diesel_650", "gas_diesel_675", "gas_diesel_700"], [6, 6.5, 6.75, 7], gasOn((r) => r.nat_diesel), 2],
-      ["Brent, January contract", "brent_lt90", ["brent_100", "brent_110", "brent_120"], [90, 100, 110, 120], enOn((r) => r.brent_nov3), 2],
-      ["Asian LNG, JKM December contract", "lng_jkm_lt20", ["lng_jkm_25", "lng_jkm_28", "lng_jkm_31"], [20, 25, 28, 31], enOn((r) => r.jkm_nov3), 2],
-    ]; // prettier-ignore
+    const ladders = cfg.ladders(gasOn, enOn);
     for (const [question, lt, ge, ts, actual, dp] of ladders) {
       const fs = ge.map(resolved);
       const ltF = lt ? resolved(lt) : null;
@@ -1250,10 +1300,10 @@
       const read = actual == null ? "" : ` ($${actual.toFixed(dp)})`;
       rows.push({ q: question, result: `${labels[idx] ?? "—"}${read}`, p: probs[idx] ?? 0, key: g.key });
     }
-    const inGroups = new Set(["scen_nov3", ...ladders.flatMap(([, lt, ge]) => [...(lt ? [lt] : []), ...ge])]);
+    const inGroups = new Set([scenKey, ...ladders.flatMap(([, lt, ge]) => [...(lt ? [lt] : []), ...ge])]);
     for (const id of byId.keys()) {
       const f = resolved(id);
-      if (!f || inGroups.has(id) || id.startsWith("scen_")) continue;
+      if (!f || inGroups.has(id) || id.startsWith("scen_") || cfg.skip?.includes(id)) continue;
       rows.push({
         q: f.question,
         result: f.outcome === 1 ? "Yes" : "No",
@@ -1269,10 +1319,11 @@
     const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(3) : "—";
     const box = document.createElement("div");
     box.className = "nov3-card";
+    box.dataset.horizon = cfg.horizon;
     box.innerHTML =
-      `<h3 class="cal-h">Nov. 3 scorecard</h3><p class="note">The midterm horizon resolved on the status as of the evening of Nov. 2: no deal and no new escalation step, so Limited war / Limbo. Prices are the last readings before Election Day. Average Brier score <b>${avg}</b> across ${rows.length} questions.</p>` +
+      `<h3 class="cal-h">${esc(cfg.title)}</h3><p class="note">${esc(cfg.intro)} Average Brier score <b>${avg}</b> across ${rows.length} questions.</p>` +
       '<div class="chart nov3-chart" style="margin-top:30px"></div>' +
-      `<div class="score" role="table" aria-label="Nov. 3 questions"><div class="sc-row sc-head" role="row"><span role="columnheader">Question</span><span role="columnheader">Result</span><span role="columnheader" class="sc-n">Final odds</span><span role="columnheader" class="sc-n">Brier</span></div>${rows
+      `<div class="score" role="table" aria-label="${esc(cfg.title)} questions"><div class="sc-row sc-head" role="row"><span role="columnheader">Question</span><span role="columnheader">Result</span><span role="columnheader" class="sc-n">Final odds</span><span role="columnheader" class="sc-n">Brier</span></div>${rows
         .map((r) => {
           const b = brier.get(r.key);
           return `<div class="sc-row" role="row"><span role="cell" class="sc-q">${esc(r.q)}</span><span role="cell">${esc(r.result)}</span><span role="cell" class="sc-n">${Math.round(r.p)}%</span><span role="cell" class="sc-n">${b == null ? "—" : b.toFixed(3)}</span></div>`;
@@ -1281,8 +1332,53 @@
     el.append(box);
     const chartEl = document.createElement("div");
     /** @type {HTMLElement} */ (q(box, ".nov3-chart")).replaceWith(chartEl);
-    scenarioChart(chartEl, { horizon: "nov3", rows: nov, end: election, endMark: "Election Day", byLabel: "Nov. 3" });
+    scenarioChart(chartEl, {
+      horizon: cfg.horizon,
+      rows: cfg.rows,
+      end: cfg.end,
+      endMark: cfg.endMark,
+      byLabel: cfg.byLabel,
+    });
   }
+
+  /** @type {ScorecardCfg[]} newest first */
+  const SCORECARDS = [
+    {
+      horizon: "ye2026",
+      end: YE_END,
+      title: "Year-end scorecard",
+      intro:
+        "The year-end horizon resolved on the status as of the evening of Dec. 31. Prices are the last readings on or before Dec. 31: AAA national averages, and the February Brent and JKM contracts.",
+      ladders: (gasOn, enOn) => [
+        ["Gas, AAA national regular", "ye_gas_nat_lt400", ["ye_gas_nat_450", "ye_gas_nat_475", "ye_gas_nat_500"], [4, 4.5, 4.75, 5], gasOn((r) => r.nat_regular), 2],
+        ["Diesel, AAA national", "ye_gas_diesel_lt600", ["ye_gas_diesel_650", "ye_gas_diesel_675", "ye_gas_diesel_700"], [6, 6.5, 6.75, 7], gasOn((r) => r.nat_diesel), 2],
+        ["Brent, February contract", "ye_brent_lt90", ["ye_brent_100", "ye_brent_110", "ye_brent_120"], [90, 100, 110, 120], enOn((r) => r.brent_ye), 2],
+        ["Asian LNG, JKM February contract", "ye_lng_jkm_lt20", ["ye_lng_jkm_25", "ye_lng_jkm_28", "ye_lng_jkm_31"], [20, 25, 28, 31], enOn((r) => r.jkm_ye), 2],
+      ], // prettier-ignore
+      rows: ye,
+      endMark: "Dec. 31",
+      byLabel: "Dec. 31",
+      // Blink #10's three outcomes are one question; its "blink" line carries it.
+      skip: ["blink10_noblink", "blink10_open"],
+    },
+    {
+      horizon: "nov3",
+      end: election,
+      title: "Nov. 3 scorecard",
+      intro:
+        "The midterm horizon resolved on the status as of the evening of Nov. 2: no deal and no new escalation step, so Limited war / Limbo. Prices are the last readings before Election Day.",
+      ladders: (gasOn, enOn) => [
+        ["Gas, AAA national regular", "gas_nat_lt400", ["gas_nat_450", "gas_nat_475", "gas_nat_500"], [4, 4.5, 4.75, 5], gasOn((r) => r.nat_regular), 2],
+        ["Gas, AAA NYC metro regular", null, ["gas_nyc_475", "gas_nyc_500"], [4.75, 5], gasOn((r) => r.nyc_regular), 2],
+        ["Diesel, AAA national", "gas_diesel_lt600", ["gas_diesel_650", "gas_diesel_675", "gas_diesel_700"], [6, 6.5, 6.75, 7], gasOn((r) => r.nat_diesel), 2],
+        ["Brent, January contract", "brent_lt90", ["brent_100", "brent_110", "brent_120"], [90, 100, 110, 120], enOn((r) => r.brent_nov3), 2],
+        ["Asian LNG, JKM December contract", "lng_jkm_lt20", ["lng_jkm_25", "lng_jkm_28", "lng_jkm_31"], [20, 25, 28, 31], enOn((r) => r.jkm_nov3), 2],
+      ], // prettier-ignore
+      rows: nov,
+      endMark: "Election Day",
+      byLabel: "Nov. 3",
+    },
+  ];
 
   /** @param {HTMLElement} el */
   function calPanel(el) {
@@ -1330,7 +1426,7 @@
       `<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:32px"><div><small class="muted">Brier score</small><div style="font-size:32px;font-weight:700">${brier}</div></div><div><small class="muted">Resolved</small><div style="font-size:32px;font-weight:700">${res.length}</div></div><div><small class="muted">Open</small><div style="font-size:32px;font-weight:700">${open}</div></div></div>` +
       famHtml +
       `<div style="font-size:15px;max-width:380px">${res.length ? "Each forecast’s Brier score is averaged over every version of it, weighted by the days each version stood, then averaged by question family and overall. A price ladder or a horizon’s four scenarios is one forecast with several outcomes (Brier halved to run 0–1). Each dot is a bucket of outcomes by their time-averaged probability; the closer to the diagonal, the better calibrated." : `No forecasts have resolved yet. The next ones resolve on ${next ? fmtDate(next) : "—"}.`}</div></div></div>`;
-    nov3Scorecard(el);
+    for (const cfg of SCORECARDS) scorecard(el, cfg);
   }
 
   /** @type {Tab[]} */
@@ -1338,8 +1434,8 @@
     {
       id: "odds",
       label: "Scenario Odds",
-      title: "The Odds Through Year End",
-      dek: "GeoBrief’s probability for each path to Dec. 31, re-derived after every material event. Four scenarios: limited and escalated war in orange, MOU-style and comprehensive deals in green. The Nov. 3 forecasts are scored under Calibration.",
+      title: "The Odds Through March 31",
+      dek: "GeoBrief’s probability for each path to March 31, 2027, the end of the first quarter, re-derived after every material event. Four scenarios: limited and escalated war in orange, MOU-style and comprehensive deals in green. The Nov. 3 and year-end forecasts are scored under Calibration.",
       render: oddsPanel,
     },
     {
@@ -1353,7 +1449,7 @@
       id: "gas",
       label: "Gas Prices",
       title: "Energy Prices Against The Scenarios",
-      dek: "Gas, diesel, Brent crude and Asian LNG, each with the odds of each price range on Dec. 31. Pump prices rise 2–4¢ a day after a shock and fall 1–1.5¢ a day after it passes.",
+      dek: "Gas, diesel, Brent crude and Asian LNG, each with the odds of each price range on March 31. Pump prices rise 2–4¢ a day after a shock and fall 1–1.5¢ a day after it passes.",
       render: gasPanel,
     },
     {
@@ -1396,7 +1492,8 @@
   /** @param {string | null | undefined} id @returns {id is string} */
   const isTab = (id) => TABS.some((t) => t.id === id);
   let tab = "odds";
-  // The Year-End tab merged into Scenario Odds when Nov. 3 resolved; old links and saved tabs land there.
+  // The Year-End tab merged into Scenario Odds when Nov. 3 resolved, and Scenario Odds moved on to March 31 when
+  // year end resolved; old links and saved tabs land there.
   /** @param {string | null} id */
   const alias = (id) => (id === "yearend" ? "odds" : id);
   const hashTab = alias(location.hash.slice(1));
@@ -1468,7 +1565,7 @@
   // ---------- menu ----------
   const drawerItems = [
     ...TABS.map((t) => ({ href: `#${t.id}`, tab: t.id, name: t.label, sub: t.sub ?? t.title })),
-    { href: "#ye-scenarios", tab: "odds", name: "Scenario Table", sub: "Every path to Dec. 31 with its definition" },
+    { href: "#ye-scenarios", tab: "odds", name: "Scenario Table", sub: "Every path to March 31 with its definition" },
     { href: "#dispatches", tab: "", name: "Dispatches", sub: "The latest events" },
     { href: "#method", tab: "", name: "Method", sub: "How the odds are made and checked" },
   ];
@@ -1512,23 +1609,16 @@
   $("headline").textContent = D.brief.headline;
   // Count down from the reader's today (Eastern), not from the last update, so the number never goes stale.
   const todayET = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  // After Election Day the live horizon is Dec. 31, so count down to that.
-  const daysLeft = day(election) - day(todayET);
-  const yeLeft = day(`${election.slice(0, 4)}-12-31`) - day(todayET);
+  // The live horizon is March 31, 2027 (end of Q1), so count down to that.
+  const q1Left = day(LIVE_END) - day(todayET);
   const countdown =
-    daysLeft > 1
-      ? `${daysLeft} days to Election Day`
-      : daysLeft === 1
-        ? "1 day to Election Day"
-        : daysLeft === 0
-          ? "Election Day"
-          : yeLeft > 1
-            ? `${yeLeft} days to year end`
-            : yeLeft === 1
-              ? "1 day to year end"
-              : yeLeft === 0
-                ? "Year end"
-                : "Year end has passed";
+    q1Left > 1
+      ? `${q1Left} days to March 31`
+      : q1Left === 1
+        ? "1 day to March 31"
+        : q1Left === 0
+          ? "March 31"
+          : "March 31 has passed";
   $("dateline").textContent = `Updated ${fmtDate(D.brief.updated)}, ${D.brief.updated.slice(0, 4)} · ${countdown}`;
   // Staleness: runs are at 6 a.m. and 6 p.m. ET, but `updated` is a date only, so read it as 18:00 ET
   // (22:00Z) of that day, the latest a run on that date can be. More than 18 hours past that, a run was missed.
@@ -1547,18 +1637,18 @@
       live.classList.add("stale");
     }
   }
-  const prevYe = comparablePrev(ye, "ye2026");
-  $("ye-body").innerHTML = keysByP(latestYe.v)
+  const prevQ1 = comparablePrev(q1, LIVE);
+  $("ye-body").innerHTML = keysByP(latestQ1.v)
     .map((k) => {
-      const s = scen("ye2026", k);
-      const p = latestYe.v[k] ?? 0;
-      const was = prevYe?.v[k];
+      const s = scen(LIVE, k);
+      const p = latestQ1.v[k] ?? 0;
+      const was = prevQ1?.v[k];
       const d = was == null ? "—" : p === was ? "Unch." : `${p > was ? "+" : "−"}${Math.abs(p - was)}`;
       return `<tr><td style="font-weight:600"><span style="display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:8px;background:${cv(colorOf(k))}"></span>${esc(s.label)}</td><td class="num"><span class="pill" style="background:${cv(colorOf(k))}">${p}%</span></td><td class="num" style="white-space:nowrap">${d}</td><td>${esc(s.driver)}</td></tr>`;
     })
     .join("");
   $("ye-note").textContent =
-    `As of ${fmtDate(latestYe.date)}${prevYe ? `; change since ${fmtDate(prevYe.date)}` : ye.length > 1 ? "; no change shown across a re-score" : ""}.`;
+    `As of ${fmtDate(latestQ1.date)}${prevQ1 ? `; change since ${fmtDate(prevQ1.date)}` : q1.length > 1 ? "; no change shown across a re-score" : ""}.`;
   $("bets").innerHTML = D.brief.bets
     .map((b) => `<div class="bet"><div class="c">${esc(b.cond)}</div><div class="e">${esc(b.effect)}</div></div>`)
     .join("");
@@ -1610,8 +1700,8 @@
   showDispatches(DISP_FIRST);
 
   // ---------- ticker ----------
-  const gNow = groups(latestYe.v, "ye2026");
-  const gPrev = prevYe ? groups(prevYe.v, "ye2026") : null;
+  const gNow = groups(latestQ1.v, LIVE);
+  const gPrev = prevQ1 ? groups(prevQ1.v, LIVE) : null;
   const escNow = gNow.escalated_war ?? 0;
   /** @param {number} a @param {number | null | undefined} b @param {number} dp @returns {[string, string]} */
   const delta = (a, b, dp) => {
@@ -1658,8 +1748,8 @@
   for (const t of D.tripwires) tw[t.status]++;
   /** @type {[string, string, [string, string]][]} */
   const items = [
-    ["ESCALATED WAR BY YE", `${Math.round(escNow)}%`, delta(escNow, gPrev?.escalated_war, 0)],
-    ["DEAL BY YE", `${D.brief.deal_p.ye2026}%`, ["", ""]],
+    ["ESCALATED WAR BY MAR. 31", `${Math.round(escNow)}%`, delta(escNow, gPrev?.escalated_war, 0)],
+    ["DEAL BY MAR. 31", `${D.brief.deal_p.q12027}%`, ["", ""]],
   ];
   if (br) items.push(["BRENT", `$${br.v.toFixed(2)}`, delta(br.v, brP?.v, 2)]);
   if (phys) {
@@ -1676,9 +1766,15 @@
   if (nyc) items.push(["NYC METRO", `$${nyc.v.toFixed(2)}`, ["", ""]]);
   if (dsl) items.push(["DIESEL", `$${dsl.v.toFixed(2)}`, ["", ""]]);
   if (rial) items.push(["RIAL", `${(rial.v / 1e6).toFixed(2)}M/$`, ["", ""]]);
+  // Blink #10 resolved on Dec. 31; once its forecasts have an outcome the ticker shows the result, not odds.
+  const b10 = latestF.get("blink10_blink");
   items.push([
     "BLINK #10",
-    `${D.brief.blink10.blink} / ${D.brief.blink10.no_blink} / ${D.brief.blink10.unresolved}`,
+    b10?.outcome === 1 || b10?.outcome === 0
+      ? b10.outcome === 1
+        ? "BLINK"
+        : "NO BLINK"
+      : `${D.brief.blink10.blink} / ${D.brief.blink10.no_blink} / ${D.brief.blink10.unresolved}`,
     ["", ""],
   ]);
   items.push(["TRIPWIRES", `${tw.armed} ARMED`, [`${tw.fired} FIRED`, "var(--tick-up)"]]);
