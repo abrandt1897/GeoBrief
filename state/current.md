@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-30 (am run: odds unchanged; the Houthis claimed strikes on energy sites in Najran and Jazan and an Aramco pumping station east of Yanbu and told ships to avoid seven Saudi Red Sea ports including both Yanbu ports, with no Saudi confirmation; UKMTO 280, a tanker hit by a projectile at the Aramco Jazan refinery with crew safe, and 281, a vehicle carrier on fire after a projectile hit 5 nm east of Fujairah, neither named, so no `tw_saudi_ship`, and `tw_eastwest_offline` needs Yanbu loadings out 3+ days; UKMTO 282 is a Somali piracy hijack; the IRGC claims two more unnamed tankers exploded on unauthorised routes, so no `tw_irgc_claim`)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-30 (pm run: odds unchanged; Iran's army claims four more unnamed tankers mined east of the strait, 11 in two days, with no new UKMTO warning since 282 and no ship named, so no `tw_irgc_claim`; Kpler Hormuz total clearance 11.7 Mbd in the seven days to Dec 27, about 69% of prewar, little changed from 11.9; Trump blames Democrats for no deal; Tasnim blames Israel for the Dec 20 Tehran car bombing; Brent Feb. settled $87.03, a day before expiry)_
 
 ## Canonical Odds (Oct 14)
 
