@@ -1,6 +1,6 @@
 # Current State — canonical odds, baselines, context
 
-_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-30 (pm run: odds unchanged; Iran's army claims four more unnamed tankers mined east of the strait, 11 in two days, with no new UKMTO warning since 282 and no ship named, so no `tw_irgc_claim`; Kpler Hormuz total clearance 11.7 Mbd in the seven days to Dec 27, about 69% of prewar, little changed from 11.9; Trump blames Democrats for no deal; Tasnim blames Israel for the Dec 20 Tehran car bombing; Brent Feb. settled $87.03, a day before expiry)_
+_Overwritten each update. Tabular data lives in `data/*.csv`; this file holds the reasoning. Last update: 2026-12-31 (am run: odds unchanged on the final day of the year-end horizon; Trump met his national security team at Mar-a-Lago to weigh resuming major strikes, with NYT/Axios/Reuters citing unnamed officials that he is seriously considering it but has not decided and Israel Hayom putting a decision by Jan 3, a weak signal; Iran's army claims seven more unnamed ships mined east of the strait, 13 in two nights, with no UKMTO warning since 282; Jazan tanker (UKMTO 280) identified as the crude carrier Ursus Arctos, not a Saudi shuttle, so no `tw_saudi_ship`; Brent up more than 5% intraday; year-end set to resolve after the Dec 31 close)_
 
 ## Canonical Odds (Oct 14)
 
