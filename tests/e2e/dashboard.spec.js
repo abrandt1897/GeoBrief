@@ -42,36 +42,35 @@ test.beforeEach(async ({ page }) => {
 test("renders headline, scenario table, dispatches and ticker without errors", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto(PAGE);
-  await expect(page.locator("h1")).toHaveText(/Iran War Odds Through 2026/);
-  // The countdown depends on the reader's date: to Election Day, then to year end once it has passed.
-  await expect(page.locator("#dateline")).toHaveText(
-    /^Updated .+ · (\d+ days? to (Election Day|year end)|Election Day|Year end( has passed)?)$/,
-  );
+  await expect(page.locator("h1")).toHaveText(/Iran War Odds Through March 31/);
+  // The countdown depends on the reader's date: to March 31, the end of Q1 2027.
+  await expect(page.locator("#dateline")).toHaveText(/^Updated .+ · (\d+ days? to March 31|March 31( has passed)?)$/);
   await expect(page.locator("#ye-body tr")).toHaveCount(4);
   await expect(page.locator("#ye-body tr").first()).toContainText("Limited war / Limbo");
   await expect(page.locator("#disp .disp-day")).toHaveCount(5);
-  await expect(page.locator("#ticker")).toContainText("ESCALATED WAR BY YE");
+  await expect(page.locator("#ticker")).toContainText("ESCALATED WAR BY MAR. 31");
   await expect(page.locator("#ticker")).toContainText("AAA NATIONAL");
   expect(errors).toEqual([]);
 });
 
-test("the year-end scenario table and bets show with the odds tab only", async ({ page }) => {
+test("the Q1 scenario table and bets show with the odds tab only", async ({ page }) => {
   await page.goto(PAGE);
   await expect(page.locator("#scenarios")).toHaveCount(0);
   await expect(page.locator("#ye-scenarios")).toBeVisible();
   await expect(page.locator("#ye-body tr")).toHaveCount(4);
   await expect(page.locator("#bet")).toBeVisible();
-  await expect(page.locator("#panel svg")).toContainText("Dec. 31");
+  await expect(page.locator("#h-bet")).toHaveText("What Would Change The Q1 Bet");
+  await expect(page.locator("#panel svg")).toContainText("March 31");
   await page.click("#tab-gas");
   await expect(page.locator("#bet")).toBeHidden();
   await expect(page.locator("#ye-scenarios")).toBeHidden();
 });
 
-test("an old #yearend link opens the year-end odds tab", async ({ page }) => {
+test("an old #yearend link opens the live odds tab", async ({ page }) => {
   await page.goto(`${PAGE}#yearend`);
   await expect(page.locator("#tab-yearend")).toHaveCount(0);
   await expect(page.locator("#tab-odds")).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator("#panel-title")).toHaveText("The Odds Through Year End");
+  await expect(page.locator("#panel-title")).toHaveText("The Odds Through March 31");
 });
 
 test("grouped odds chart labels sum to 100", async ({ page }) => {
@@ -119,7 +118,7 @@ const rescoresFor = (horizon) =>
 
 /** @type {[string, string][]} */
 const SCENARIO_CHARTS = [
-  ["odds", "ye2026"],
+  ["odds", "q12027"],
   ["odds2027", "ye2027"],
 ];
 for (const [tab, horizon] of SCENARIO_CHARTS) {
@@ -151,13 +150,13 @@ test("odds history: a dot per scenario even on a single date, and no ticker move
   page,
 }) => {
   await page.goto(PAGE);
-  const dates = oddsDates("ye2026");
+  const dates = oddsDates("q12027");
   const last = dates.at(-1) ?? "";
   const prev = dates.at(-2);
   // End-label dots always mark the latest update, so even one date shows four points.
   await expect(page.locator("#panel svg circle[r='6']")).toHaveCount(4);
-  const item = page.locator("#ticker > .item", { hasText: "ESCALATED WAR BY YE" });
-  const crossed = !prev || rescoresFor("ye2026").some((r) => r.date > prev && r.date <= last);
+  const item = page.locator("#ticker > .item", { hasText: "ESCALATED WAR BY MAR. 31" });
+  const crossed = !prev || rescoresFor("q12027").some((r) => r.date > prev && r.date <= last);
   if (crossed) await expect(item).not.toContainText(/[▲▼]|UNCH/);
 });
 
@@ -182,7 +181,7 @@ test("odds chart shows one line per scenario and no toggle", async ({ page }) =>
 
 /** @type {[string, string][]} */
 const TABS = [
-  ["odds", "The Odds Through Year End"],
+  ["odds", "The Odds Through March 31"],
   ["odds2027", "The Odds Through 2027"],
   ["gas", "Energy Prices Against The Scenarios"],
   ["supply", "How Much Oil Is Getting Out"],
@@ -237,13 +236,13 @@ test("gas chart: Gas by default, Diesel button swaps the series, bands and odds"
   await expect(gasSvg).toContainText("JAN.");
   await expect(gasSvg).toContainText("War begins");
   await expect(page.locator(".legend")).toContainText("Regular");
-  await expect(page.locator(".figs")).toContainText("$4.50–$4.75");
+  await expect(page.locator(".figs")).toContainText("$3.50–$3.75");
   await expect(page.locator("#panel")).not.toContainText("NYC");
   await page.click("#seg-diesel");
   await expect(page.locator("#seg-diesel")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".legend")).toContainText("Diesel");
   await expect(page.locator(".figs > div")).toHaveCount(5);
-  await expect(page.locator(".figs")).toContainText("$7.00 or more");
+  await expect(page.locator(".figs")).toContainText("$5.00 or more");
   await expect(page.locator("#panel svg polyline").first()).not.toHaveAttribute("stroke-dasharray", /.*/);
   expect(errors).toEqual([]);
 });
@@ -259,17 +258,17 @@ test("gas price ranges are exclusive and sum to 100% for every fuel", async ({ p
   }
 });
 
-test("energy chart shows year-end bands and ranges only, with no horizon toggle", async ({ page }) => {
+test("energy chart shows end-of-Q1 bands and ranges only, with no horizon toggle", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto(`${PAGE}#gas`);
   await expect(page.locator("#seg-h-nov3")).toHaveCount(0);
   await expect(page.locator("#seg-h-ye2026")).toHaveCount(0);
   const svg = page.locator("#panel svg");
-  await expect(svg).toContainText("Dec. 31");
+  await expect(svg).toContainText("March 31");
   await expect(svg).not.toContainText("Election Day");
   await expect(svg.locator("rect title").first()).toBeAttached();
-  await expect(page.locator(".figs")).toContainText("Under $4.00 on Dec. 31");
-  await expect(page.locator(".figs")).toContainText("$5.00 or more on Dec. 31");
+  await expect(page.locator(".figs")).toContainText("Under $3.25 on March 31");
+  await expect(page.locator(".figs")).toContainText("$4.00 or more on March 31");
   for (const fuel of ["#seg-diesel", "#seg-brent", "#seg-lng"]) {
     await page.click(fuel);
     await expect(svg.locator("rect title").first()).toBeAttached();
@@ -277,14 +276,23 @@ test("energy chart shows year-end bands and ranges only, with no horizon toggle"
     expect(qs).toHaveLength(5);
     expect(qs.reduce((a, t) => a + Number(t.replace("%", "")), 0)).toBe(100);
   }
-  await expect(page.locator(".figs")).toContainText("Under $20 on Dec. 31");
+  await expect(page.locator(".figs")).toContainText("Under $14 on March 31");
   expect(errors).toEqual([]);
 });
 
-test("calibration tab carries the Nov. 3 scorecard and its final odds chart", async ({ page }) => {
+test("calibration tab carries the year-end and Nov. 3 scorecards with their final odds charts", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto(`${PAGE}#calibration`);
-  const card = page.locator(".nov3-card");
+  const ye = page.locator('.nov3-card[data-horizon="ye2026"]');
+  await expect(ye).toContainText("Year-end scorecard");
+  await expect(ye.locator("svg")).toContainText("Dec. 31");
+  const yeRows = ye.locator(".sc-row:not(.sc-head)");
+  await expect(yeRows.first()).toContainText("Scenario in force");
+  await expect(ye).toContainText("Brent, February contract");
+  await expect(ye).toContainText("Blink #10 resolves as a blink");
+  await expect(ye).not.toContainText("Blink #10 unresolved");
+  expect(await ye.innerHTML()).not.toMatch(/NaN|undefined/);
+  const card = page.locator('.nov3-card[data-horizon="nov3"]');
   await expect(card).toContainText("Nov. 3 scorecard");
   await expect(card.locator("svg")).toContainText("Election Day");
   const rows = card.locator(".sc-row:not(.sc-head)");
@@ -306,9 +314,9 @@ test("Brent and LNG buttons swap in their series, bands and ranges", async ({ pa
   await expect(page.locator(".legend > span")).toHaveCount(1);
   await expect(page.locator(".legend")).toContainText("Brent");
   await expect(svg.locator("rect title").first()).toBeAttached();
-  await expect(page.locator(".figs")).toContainText("$120 or more");
-  // Each bar spans its range on the price axis: the $90-$100 bar sits between the $90 and $100 gridlines.
-  const bar = svg.locator("rect", { has: page.locator("title", { hasText: "$90–$100" }) }).first();
+  await expect(page.locator(".figs")).toContainText("$105 or more");
+  // Each bar spans its range on the price axis: the $85-$95 bar is centred on the $90 gridline.
+  const bar = svg.locator("rect", { has: page.locator("title", { hasText: "$85–$95" }) }).first();
   const tick = async (/** @type {string} */ t) =>
     Number(
       await svg
@@ -316,15 +324,15 @@ test("Brent and LNG buttons swap in their series, bands and ranges", async ({ pa
         .first()
         .getAttribute("y"),
     );
-  const [y90, y100] = [await tick("$90"), await tick("$100")];
+  const y90 = await tick("$90");
   const by = Number(await bar.getAttribute("y"));
   const bh = Number(await bar.getAttribute("height"));
-  expect(Math.abs(by + bh / 2 - (y90 + y100) / 2)).toBeLessThan(8);
+  expect(Math.abs(by + bh / 2 - y90)).toBeLessThan(8);
   await page.click("#seg-lng");
   await expect(page.locator(".legend > span")).toHaveCount(1);
   await expect(page.locator(".legend")).toContainText("JKM");
   await expect(svg.locator("rect title").first()).toBeAttached();
-  await expect(page.locator(".figs")).toContainText("Under $20");
+  await expect(page.locator(".figs")).toContainText("Under $14");
   expect(errors).toEqual([]);
 });
 
@@ -410,7 +418,9 @@ test("blink tab: short captions on the chart and a full list below it", async ({
   }
   const items = page.locator(".blist li");
   await expect(items).toHaveCount(caps.length);
-  await expect(items.first()).toContainText("PENDING");
+  // Blink #10 (deal or annihilate) resolved as a blink on Dec. 31.
+  await expect(items.first()).toContainText("Deal or annihilate");
+  await expect(items.first().locator(".tag")).toHaveText("BLINK");
   await expect(page.locator(".blist .tag").getByText("CARRIED OUT", { exact: true })).toHaveCount(1);
   await expect(items.last()).toContainText("April 7");
   await expect(page.locator("#panel .stack")).toHaveCount(0);

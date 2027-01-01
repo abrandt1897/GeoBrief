@@ -19,7 +19,7 @@ def brief(**over: object) -> build.Brief:
         "status": "S",
         "bets": [],
         "blink10": {"blink": 70, "no_blink": 30, "unresolved": 0, "rubio_met": 0},
-        "deal_p": {"ye2026": 16, "ye2027": 34},
+        "deal_p": {"q12027": 16, "ye2027": 34},
         "election_day": "2026-11-03",
     }
     base.update(over)  # type: ignore[typeddict-item]
@@ -43,6 +43,10 @@ GOOD_ODDS = [
     odds_row("2026-10-06", "ye2026", "escalated_war", 20),
     odds_row("2026-10-06", "ye2026", "mou_deal", 18),
     odds_row("2026-10-06", "ye2026", "comprehensive_deal", 6),
+    odds_row("2026-10-06", "q12027", "limited_war", 56),
+    odds_row("2026-10-06", "q12027", "escalated_war", 20),
+    odds_row("2026-10-06", "q12027", "mou_deal", 18),
+    odds_row("2026-10-06", "q12027", "comprehensive_deal", 6),
 ]
 TERMS: list[Row] = [{"term": "IAEA", "p": "40", "rubio": "1"}, {"term": "Other", "p": "90", "rubio": ""}]
 
@@ -157,6 +161,22 @@ def test_check_daily_odds_stops_at_each_horizon_end() -> None:
     assert len(late) == 1 and "once the horizon resolved" in late[0]
 
 
+def test_check_daily_odds_moves_from_year_end_to_q1() -> None:
+    def ev(date: str) -> build.Event:
+        return {"date": date, "text": "(am, run) a", "chart": None}
+
+    # Dec. 31 needs no year-end rows (the horizon resolves that day) and no Q1 rows (it starts Jan. 1).
+    assert build.check_daily_odds([], [ev("2026-12-31")]) == [
+        "odds.csv has no ye2027 rows for 2026-12-31, a run day; copy the latest odds with note 'unchanged'"
+    ]
+    jan1 = [odds_row("2027-01-01", h, "limited_war", 100) for h in ("q12027", "ye2027")]
+    assert build.check_daily_odds(jan1, [ev("2027-01-01")]) == []
+    missing = build.check_daily_odds(jan1[1:], [ev("2027-01-01")])
+    assert len(missing) == 1 and "q12027" in missing[0]
+    late = build.check_daily_odds([*jan1, odds_row("2027-01-01", "ye2026", "limited_war", 100)], [])
+    assert len(late) == 1 and "ye2026" in late[0]
+
+
 # ---------- consistency checks ----------
 
 
@@ -180,7 +200,7 @@ def test_latest_supply_note_renders_last_section(tmp_path: Path, monkeypatch: py
 
 
 def test_good_data_passes() -> None:
-    fc = [forecast("deal_ye2026", 16), forecast("nuke_deal_2026", 6)]
+    fc = [forecast("deal_q12027", 16), forecast("nuke_deal_2026", 6)]
     assert build.check(GOOD_ODDS, fc, TERMS, brief()) == []
 
 
@@ -207,16 +227,16 @@ def test_blink10_forecasts_must_match_brief() -> None:
     assert any("blink10_blink" in e for e in errs)
 
 
-def test_ye_deal_forecast_must_match_brief() -> None:
-    fc = build.latest_forecasts([forecast("deal_ye2026", 20)])
+def test_q1_deal_forecast_must_match_brief() -> None:
+    fc = build.latest_forecasts([forecast("deal_q12027", 20)])
     errs = build.check_deal(GOOD_ODDS, fc, TERMS, brief())
     assert any("forecasts.csv 20" in e and "brief.json 16" in e for e in errs)
 
 
 @pytest.mark.parametrize(("deal", "ok"), [(6, True), (24, True), (5, False), (26, False)])
 def test_signed_deal_between_comprehensive_and_both_deals(deal: float, ok: bool) -> None:
-    # YE comprehensive 6, MOU-style 18
-    errs = build.check_deal(GOOD_ODDS, {}, TERMS, brief(deal_p={"ye2026": deal, "ye2027": 34}))
+    # Q1 comprehensive 6, MOU-style 18
+    errs = build.check_deal(GOOD_ODDS, {}, TERMS, brief(deal_p={"q12027": deal, "ye2027": 34}))
     assert (errs == []) == ok
 
 
@@ -226,8 +246,10 @@ def test_nuclear_deal_capped_by_comprehensive_and_deal_times_iaea_term() -> None
     bad = build.latest_forecasts([forecast("nuke_deal_2026", 8)])
     assert build.check_deal(GOOD_ODDS, ok, TERMS, brief()) == []
     errs = build.check_deal(GOOD_ODDS, bad, TERMS, brief())
-    assert any("YE comprehensive" in e for e in errs)
+    assert any("Q1 comprehensive" in e for e in errs)
     assert any("P(IAEA term)" in e for e in errs)
+    resolved = build.latest_forecasts([{**forecast("nuke_deal_2026", 8), "outcome": "0"}])
+    assert build.check_deal(GOOD_ODDS, resolved, TERMS, brief()) == []
 
 
 @pytest.mark.parametrize(
@@ -342,6 +364,14 @@ def test_year_end_gas_lines_use_ye2026_odds_and_bands() -> None:
     assert build.implied_price_line(GOOD_ODDS, SCEN, "ye_gas_nat_450") is None
 
 
+def test_q1_gas_lines_use_q12027_odds_bands_and_own_thresholds() -> None:
+    q1 = [{**r, "horizon": "q12027"} for r in SCEN]
+    # >= $4.00: limited 56 x 1 (both sub-bands at or above) + escalated 20 x 1 + MOU-style 18 x 0.5 (3.90-4.10)
+    assert build.price_horizon("q1_gas_nat_400") == "q12027"
+    assert build.implied_price_line(GOOD_ODDS, SCEN + q1, "q1_gas_nat_400") == pytest.approx(56 + 20 + 18 * 0.5)
+    assert build.implied_price_line(GOOD_ODDS, SCEN, "q1_gas_nat_400") is None
+
+
 def test_price_line_check_flags_stale_forecast() -> None:
     fc = build.latest_forecasts([forecast("gas_nat_450", 41)])
     errs = build.check_price_lines(GOOD_ODDS, SCEN, fc)
@@ -444,13 +474,28 @@ def test_check_deal_2027_bounds_and_order() -> None:
         for k, p in (("limited_war", 25), ("escalated_war", 12), ("mou_deal", 43), ("comprehensive_deal", 20))
     ]
     fc = build.latest_forecasts([forecast("deal_ye2027", 35)])
-    assert build.check_deal_2027(odds, fc, brief(deal_p={"ye2026": 10, "ye2027": 35})) == []
-    assert any("outside" in e for e in build.check_deal_2027(odds, {}, brief(deal_p={"ye2026": 10, "ye2027": 15})))
-    assert any("< by end-2026" in e for e in build.check_deal_2027([], {}, brief(deal_p={"ye2026": 30, "ye2027": 20})))
-    assert any("mismatch" in e for e in build.check_deal_2027(odds, fc, brief(deal_p={"ye2026": 10, "ye2027": 30})))
+    assert build.check_deal_2027(odds, fc, brief(deal_p={"q12027": 10, "ye2027": 35})) == []
+    assert any("outside" in e for e in build.check_deal_2027(odds, {}, brief(deal_p={"q12027": 10, "ye2027": 15})))
+    assert any("< by Mar 31" in e for e in build.check_deal_2027([], {}, brief(deal_p={"q12027": 30, "ye2027": 20})))
+    assert any("mismatch" in e for e in build.check_deal_2027(odds, fc, brief(deal_p={"q12027": 10, "ye2027": 30})))
 
 
 def test_check_daily_odds_skips_days_before_a_horizon_starts() -> None:
     events: list[build.Event] = [{"date": "2026-11-07", "text": "(am, run) x", "chart": None}]
     odds = [odds_row("2026-11-07", "ye2026", "limited_war", 100)]
     assert build.check_daily_odds(odds, events) == []
+
+
+def test_every_run_from_jan_1_reassesses_odds_and_open_forecasts() -> None:
+    events: list[build.Event] = [{"date": "2027-01-02", "text": "(am, run) x", "chart": None}]
+    odds = [{**odds_row("2027-01-02", "q12027", "limited_war", 100), "note": "held: no new step"}]
+    q1 = {**forecast("q1_gas_nat_400", 18, "2027-01-01"), "resolves_on": "2027-03-31"}
+    done = {**forecast("ye_gas_nat_450", 20, "2026-11-18"), "resolves_on": "2026-12-31", "outcome": "0"}
+    assert build.check_daily_reassessment(odds, [done, q1, {**q1, "made_on": "2027-01-02"}], events) == []
+    stale = build.check_daily_reassessment(odds, [done, q1], events)
+    assert len(stale) == 1 and "q1_gas_nat_400" in stale[0]
+    copied = [{**odds[0], "note": "unchanged"}]
+    assert any("not 'unchanged'" in e for e in build.check_daily_reassessment(copied, [], events))
+    # Before Jan. 1 the old carry-forward rows still pass.
+    old: list[build.Event] = [{"date": "2026-12-30", "text": "(pm, run) y", "chart": None}]
+    assert build.check_daily_reassessment([{**odds[0], "date": "2026-12-30", "note": "unchanged"}], [q1], old) == []
