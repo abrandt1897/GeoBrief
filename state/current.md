@@ -84,16 +84,29 @@ Resolved Nov 3 on the status as of the Nov 2 evening run (Adam: "count the statu
 
 **Nov 3 price lines, resolved on the last readings before Election Day:** AAA national regular $4.17 (the $4.00–4.50 range had ~75%); NYC metro $4.37 (under $4.75, ~90%); diesel $6.29 ($6.00–6.50, ~68%); Brent January $104.77 ($100–110, ~28%); JKM December $31.70 ($31 or more, ~8%). Binary questions: signed deal before Nov 3 (`deal_prenov3`, 4%), strike on a Saudi shuttle or STS-zone ship (30%), Houthi hit on non-Saudi shipping (20%), US strikes on the Houthis (10%) and a real US surge (10%) all resolved no.
 
-### Through Year-End 2026
+### Through Year-End 2026 — resolved
+
+Resolved Dec 31 on the status as of the Dec 31 evening run (Adam: roll year end over to Q1 with the Jan 1 morning run): **Limited war / Limbo**. No signed deal or interim truce was in force and no escalated step had happened since Oct 7. Every year-end forecast is scored in `data/forecasts.csv` and on the dashboard's Calibration tab (year-end scorecard); nothing tracks year end any more.
+
+| Scenario            | P   | Result |
+| ------------------- | --- | ------ |
+| Limited war / Limbo | 67% | Yes    |
+| Escalated war       | 14% | No     |
+| MOU-style deal      | 12% | No     |
+| Comprehensive deal  | 7%  | No     |
+
+**Year-end price lines, resolved on the last readings on or before Dec 31:** AAA national regular $3.34, diesel $4.88, Brent February $87.03, JKM February $20.585. Binary questions: signed deal by year end (`deal_ye2026`), comprehensive nuclear deal and Hormuz back to ~20 Mbd resolved no; war resumed (`war_ye2026`: Trump confirmed the Qeshm strike on Nov 3) and a real US surge (`surge_ye2026`: three carriers on station from Nov 16) resolved yes; Blink #10 resolved as a blink.
+
+### Through Q1 2027 (March 31; added Jan 1)
 
 | Scenario            | P   |
 | ------------------- | --- |
-| Limited war / Limbo | 67% |
-| Escalated war       | 14% |
-| MOU-style deal      | 12% |
-| Comprehensive deal  | 7%  |
+| Limited war / Limbo | 53% |
+| Escalated war       | 17% |
+| MOU-style deal      | 21% |
+| Comprehensive deal  | 9%  |
 
-P(signed deal by YE) 10% sits between comprehensive (7) and MOU + comprehensive (19): 7 comprehensive + 3 signed without a Rubio term (counted in MOU-style).
+The live horizon since Jan 1 (`q12027` in `odds.csv`, `scen_q12027_*` in `forecasts.csv`): the same four scenarios, resolved on the one in force on March 31, 2027. Starting odds are Adam's Dec 20 estimate (54/15/22/9, after weighing the March 19 funding deadline, the Democratic Congress seated Jan 3, the Dec 17 Epstein veto override and what past shutdowns show) with escalated +2 from limited and MOU-style for the Houthi strikes on Saudi energy sites (Dec 29) and Trump weighing a return to major strikes (Dec 30, decision reportedly by Jan 3). P(signed deal by March 31) 14% sits between comprehensive (9) and MOU + comprehensive (30): 9 comprehensive + about a quarter of MOU-style signed without a Rubio term; the rest of MOU-style is truces and interim arrangements. A gas spike above $4 in March would shift it toward a truce (about 50/14/27/9). Tripwires, bets and price lines all target this horizon.
 
 ### Through End-2027 (added Nov 8)
 
@@ -108,7 +121,7 @@ Same four scenarios as year-end, resolved on the one in force on Dec 31, 2027 (`
 
 **Gas baseline (AAA, Oct 8):** national regular $4.36 (wk $4.41, mo $4.15); diesel $6.28 (record $6.53 9/22). NY state $4.47 / $6.51; NYC metro $4.56 / $6.73 (≈ +20¢ / +45¢ over national; the NYC lines use the latest gap from `gas.csv`). **2026 reference (AAA):** pre-war $2.98 (Feb 26); high $4.56 (May 21); July low $3.79; Sept peak $4.48 (Sept 24).
 **Gas mechanics:** rockets 2-4¢/day, feathers 1-1.5¢/day (~2.4¢ per $1/bbl); no-shock path → ~$4.10-4.25.
-**Year-end price lines (Dec 31; added Oct 24, `ye_*`, same thresholds as Nov 3):** gas <$4.00 ~29% · ≥$4.50 ~20% · ≥$4.75 ~9% · ≥$5.00 ~3%. Diesel <$6.00 ~44% · ≥$6.50 ~19% · ≥$6.75 ~12% · ≥$7.00 ~8%. Brent (Feb.) <$90 ~57% · ≥$100 ~20% · ≥$110 ~14% · ≥$120 ~14% (re-derived Nov 24 am after the $14 Brent sub-band shift). JKM (Feb.) <$20 ~14% · ≥$25 ~49% · ≥$28 ~32% · ≥$31 ~19% (re-derived Dec 4 am after the $5.50 JKM sub-band shift). Bands (`scenarios.csv` ye2026): limited = forward 34 + post-election strike round 20 + half-open 12, gas and diesel centred on the Oct 22–23 futures for Dec 31 (Jan RBOB $3.02 + ~$1.10, gas ~$4.15; Jan ULSD $4.63 + ~$1.40, diesel ~$6.05). Brent and JKM recentred and widened Nov 4 (Adam approved, after the Nov 3 price misses): forward sub-bands centre on Feb Brent $100.94 ($88–114) and Feb JKM $30.34 ($25–36) from the Nov 3 settles, with strike round $96–122 / $28–39 and half-open $80–104 / $21–32. **Brent shifted Nov 24 am** (Feb settle $86.68 on Nov 23, $14.32 below the $101 centre, past the $13 line): forward $74–100, strike round $82–108, half-open $66–90 (all −$14, widths kept); **JKM shifted Dec 4 am** (Feb settle $24.95 on Dec 3, $5.55 below the $30.50 centre, past the $5.5 line): forward $19.5–30.5, strike round $22.5–33.5, half-open $15.5–26.5 (all −$5.50, widths kept); the limited-war forward Brent band now overlaps the MOU-style ($78–92) and comprehensive ($70–85) bands, which the rule leaves alone; widths follow the ~44%/yr realised vol (about ±$18 Brent and ±$5 JKM over the two months left), and runs recentre them automatically when the Feb contract drifts (build.md step 6). Escalated, MOU-style and comprehensive bands sit above and below as on Nov 3.
+**Q1 price lines (March 31; added Jan 1, `q1_*`, thresholds reset to today's prices):** gas <$3.25 ~12% · ≥$3.50 ~66% · ≥$3.75 ~40% · ≥$4.00 ~22%. Diesel <$4.25 ~18% · ≥$4.50 ~63% · ≥$4.75 ~42% · ≥$5.00 ~23%. Brent (May) <$75 ~26% · ≥$85 ~48% · ≥$95 ~29% · ≥$105 ~19%. JKM (May) <$14 ~16% · ≥$17 ~52% · ≥$20 ~33% · ≥$23 ~20%. Bands (`scenarios.csv` q12027): limited = forward 30 + strike round 15 + easing 8 (relative weights); gas centred on April RBOB + ~$1.00 (about $3.60, summer blend), diesel on April ULSD + ~$1.65 (about $4.60; the retail spread is still wide after the fall), Brent on the May contract (about $85; it is the front month on March 31, its last trading day) and JKM on May (about $18). Limited war: gas 3.50-3.90:30|3.65-4.15:15|3.30-3.70:8, diesel 4.45-4.95:30|4.65-5.25:15|4.25-4.70:8, Brent 73-99:30|81-109:15|65-91:8, JKM 14-22:30|16-25:15|12.5-20:8; escalated gas 4.00-4.70, Brent 105-135; MOU-style and comprehensive sit below. The five ranges per fuel don't overlap and sum to 100%. Brent and JKM recentre under the Nov 4 rule (now on the May contracts: shift when May drifts more than half the forward sub-band width, Brent $13, JKM $4); gas and diesel recentres need a proposal.
 **Market cross-check:** January Brent settled $98.29 on Nov 5 (+$3.67, +3.9%, Reuters), recovering part of Wednesday's drop; Feb settles to confirm next run. January Brent settled $94.62 on Nov 4 (−$8.98, −8.7%, Reuters), the first close below $100 since September, on bets the midterm rebuke speeds an exit; February settled $92.17 (CME), $8.83 below the forward sub-band centre of $101, inside the $13 shift line, and February JKM $28.78, $1.72 below its $30.50 centre, so no shift. January Brent settled $103.60 on Nov 3 (−1.1%, after a $6+ intraday swing on the Qeshm strike and the talks) and $104.77 on Nov 2 (−7.6%); the year-end bands resolve on the February contract ($100.94 on Nov 3, CME; $101.70 on Nov 2), now about $5 below the centre of the limited-war forward sub-band ($100-114), more than half its width, so a recentre is for Adam to decide. Dated Brent >$120 (Oct 2 floor) said physical was tighter than futures. Futures have faded every lull; supply recovery + G7 release cap upside.
 
 ### Live Tripwires
@@ -117,27 +130,27 @@ Registry and targets: `data/tripwires.csv`. Targets are moves from today's odds 
 
 **Re-arming (Adam, Nov 19):** when a fired tripwire's condition reverses (the state that fired it no longer holds, e.g. a carrier leaves or bombers withdraw), re-arm it, whether it is still in the current list or already in the past section: `status=armed`, `set_on` = today, `fired_on` blank, the effect back to `{key}` placeholders, and `evidence` keeping the firing and the reversal as a record. One-off events (a strike, a claim, a hit) can't reverse and stay fired.
 
-- Iran formally accepts US sequencing, or round two is scheduled with text → YE deal +8, YE MOU-style +6.
-- Saudi shuttle ship hit outside the Fujairah/Sohar STS zone → YE escalated +3.
-- B-1Bs reappear at Diego Garcia/Gulf, B-2/B-52s forward-deploy, or three carriers on station (a relief carrier doesn't count unless the one it relieves stays on) → Blink #10 no-blink +10, YE escalated +3.
-- US blockade easing → YE MOU-style +9.
-- Trump–Pezeshkian meeting → YE MOU-style +4, YE deal +3.
-- CENTCOM-confirmed US deaths from an Iranian attack → YE escalated +6, YE MOU-style −4.
-- East-West line or Yanbu loadings offline 3+ days, by any attacker incl. a repeat of the Sept Iraqi-militia shutdown (confirmed by Kpler, Vortexa or TankerTrackers) → YE escalated +3, YE gas ≥$4.75 +10.
-- A Saudi STS-relay ship is hit in the Fujairah/Sohar STS zone → YE escalated +4.
-- Iran ends strait tolls and permits, or declares Hormuz open to all shipping (Rubio #2) → YE MOU-style +10, YE deal +7, YE comprehensive +4.
-- Iran offers a concrete cut in enrichment capacity (Vance's condition), in text or on the record → YE deal +6, YE comprehensive +4.
-- Direct Iran–Israel exchange: Iranian missiles or drones fired at Israel, or an Israeli strike inside Iran → YE escalated +4, YE MOU-style −3.
-- Houthis declare Bab el-Mandeb closed, or hit a non-Saudi ship in the strait (confirmed by UKMTO) → YE Brent (Feb.) ≥$100 +12, YE gas ≥$4.50 +12.
-- US resumes a multi-day strike campaign on Iran (confirmed by CENTCOM, the Pentagon or the White House), the post-midterm wave Netanyahu is pressing for → YE escalated +5, YE MOU-style −2, YE deal −2.
+- Iran formally accepts US sequencing, or round two is scheduled with text → Q1 deal +8, Q1 MOU-style +6.
+- Saudi shuttle ship hit outside the Fujairah/Sohar STS zone → Q1 escalated +3.
+- B-1Bs reappear at Diego Garcia/Gulf, B-2/B-52s forward-deploy, or three carriers on station (a relief carrier doesn't count unless the one it relieves stays on) → Q1 escalated +3.
+- US blockade easing → Q1 MOU-style +9.
+- Trump–Pezeshkian meeting → Q1 MOU-style +4, Q1 deal +3.
+- CENTCOM-confirmed US deaths from an Iranian attack → Q1 escalated +6, Q1 MOU-style −4.
+- East-West line or Yanbu loadings offline 3+ days, by any attacker incl. a repeat of the Sept Iraqi-militia shutdown (confirmed by Kpler, Vortexa or TankerTrackers) → Q1 escalated +3, Q1 gas ≥$4.00 +10.
+- A Saudi STS-relay ship is hit in the Fujairah/Sohar STS zone → Q1 escalated +4.
+- Iran ends strait tolls and permits, or declares Hormuz open to all shipping (Rubio #2) → Q1 MOU-style +10, Q1 deal +7, Q1 comprehensive +4.
+- Iran offers a concrete cut in enrichment capacity (Vance's condition), in text or on the record → Q1 deal +6, Q1 comprehensive +4.
+- Direct Iran–Israel exchange: Iranian missiles or drones fired at Israel, or an Israeli strike inside Iran → Q1 escalated +4, Q1 MOU-style −3.
+- Houthis declare Bab el-Mandeb closed, or hit a non-Saudi ship in the strait (confirmed by UKMTO) → Q1 Brent (May) ≥$95 +12, Q1 gas ≥$3.75 +12.
+- US resumes a multi-day strike campaign on Iran (confirmed by CENTCOM, the Pentagon or the White House), the post-midterm wave Netanyahu is pressing for → Q1 escalated +5, Q1 MOU-style −2, Q1 deal −2.
 
-Retired Oct 7: the Kpler monthly (lands after Nov 3) and the separate carriers tripwire (merged into bombers). Nov 3: every armed tripwire that moved a Nov 3 number now moves the year-end odds or `ye_*` price lines instead. Past tripwires sit in the dashboard's collapsed section.
+Retired Oct 7: the Kpler monthly (lands after Nov 3) and the separate carriers tripwire (merged into bombers). Nov 3: every armed tripwire that moved a Nov 3 number now moves the year-end odds or `ye_*` price lines instead. Jan 1: every armed tripwire that moved a year-end number now moves the Q1 odds or `q1_*` price lines instead, at the same size (`tw_bombers` drops its Blink #10 move, since Blink #10 resolved). Past tripwires sit in the dashboard's collapsed section.
 
 ### Structural
 
-- Hormuz back to ~20 mb/d (all liquids, monthly) by end-2026: ~4% (needs a deal plus fast mine clearance and insurance; the end-2027 card is void)
-- War-ending deal: 10% by end-2026; 35% by end-2027
-- Comprehensive nuclear deal in 2026: ~5% (10% × 50%); any comprehensive (≥1 Rubio term) ~7%
+- Hormuz back to ~20 mb/d (all liquids, monthly) by end-2026: resolved no
+- War-ending deal: 14% by March 31; 35% by end-2027 (by end-2026 resolved no)
+- Comprehensive nuclear deal in 2026: resolved no; any comprehensive (≥1 Rubio term) by March 31 ~9%
 
 ## Houthis / Bab el-Mandeb
 

@@ -663,3 +663,7 @@ date,horizon,scenario,p,note
 2026-12-31,ye2027,escalated_war,12,unchanged
 2026-12-31,ye2027,mou_deal,43,unchanged
 2026-12-31,ye2027,comprehensive_deal,20,unchanged
+2027-01-01,q12027,limited_war,53,"new end-of-Q1 horizon (Adam, Dec 31): Dec 20 estimate 54/15/22/9, escalated +2 for the Houthi strikes on Saudi energy sites, Trump weighing major new strikes and Iran's vow of an unlimited response"
+2027-01-01,q12027,escalated_war,17,"new end-of-Q1 horizon (Adam, Dec 31): Dec 20 estimate 54/15/22/9, escalated +2 for the Houthi strikes on Saudi energy sites, Trump weighing major new strikes and Iran's vow of an unlimited response"
+2027-01-01,q12027,mou_deal,21,"new end-of-Q1 horizon (Adam, Dec 31): Dec 20 estimate 54/15/22/9, escalated +2 for the Houthi strikes on Saudi energy sites, Trump weighing major new strikes and Iran's vow of an unlimited response"
+2027-01-01,q12027,comprehensive_deal,9,"new end-of-Q1 horizon (Adam, Dec 31): Dec 20 estimate 54/15/22/9, escalated +2 for the Houthi strikes on Saudi energy sites, Trump weighing major new strikes and Iran's vow of an unlimited response"

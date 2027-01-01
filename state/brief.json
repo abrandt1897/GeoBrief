@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-31",
-  "headline": "Iran War Odds Through 2026",
+  "updated": "2027-01-01",
+  "headline": "Iran War Odds Through March 31",
   "status": "Tracking runs to Dec. 31, where the odds are limited war 67%, escalated 14%, MOU-style 12% and comprehensive 7%; a new tab follows the same scenarios to the end of 2027. Since the midterms, Trump has squeezed Iran with a wider naval blockade and three minor defensive strikes on Qeshm rather than resuming a campaign, and a third carrier joined the two in the region only for a handover, while Tehran has hardened its seven conditions and lifted its missile-range cap, so a deal this year looks less likely. Israel's new prime minister, Gadi Eisenkot, has dropped regime change in Iran as an aim, removing the loudest voice for renewed US strikes, and after meeting him on Dec. 22 Trump said there is no immediate plan to strike Iran. Iran's widening tanker attacks, with at least eight tankers hit in a day from Basra to Fujairah and Iran's navy claiming six unnamed tankers mined east of the strait since Dec. 22, drones hitting three tankers off Basra on Dec. 23 and projectiles hitting ships anchored off Sohar and Shinas on Dec. 24, where two sailors on the tanker Al Tarf were killed, projectile hits on tankers off Saudi Arabia's Jubail on Dec. 25 and 26, and an inbound tanker hit off Oman's Khasab on Dec. 27, two more tankers hit off Kumzar and Khasab on Dec. 28, on the same day a drone attack that killed an Indian sailor on the Ocean Freedom and a hit on the Qatari LNG carrier Bu Samra in the strait, and on Dec. 30 a tanker hit at Saudi Arabia's Jazan refinery and a vehicle carrier set on fire off Fujairah, move no odds because none is a named, confirmed Iranian claim or a hit on a Saudi relay ship, and Kpler's weekly data still show Gulf oil exports between about three-quarters of prewar and near prewar. A Vance–Bessent memo reported on Dec. 27 asks Tehran for direct talks within days with no upfront sanctions or blockade relief, the reverse of Iran's sequencing, and on Dec. 28 Iran's foreign ministry called it psychological warfare and said its own written proposal stands, so it fires no deal tripwire. On Dec. 29 the Houthis claimed strikes on Saudi energy sites, including an Aramco pumping station east of Yanbu, and told ships to avoid seven Saudi Red Sea ports, a threat to the main route around Hormuz that fires the East-West tripwire only if Yanbu loadings stop for three days. On Dec. 30 Trump met his national security team at Mar-a-Lago to weigh resuming major strikes, and unnamed US officials say he is seriously considering it but has not decided, a weak signal; a strike campaign on military targets alone would still leave the year-end outcome at limited war. Through 2027 the odds lean toward a thin deal, because a Democratic Congress controls war funding from Jan. 3 and both parties will want the war settled before 2028.",
   "bets": [
     {
       "cond": "Iran accepts US sequencing, or round two is set with text",
-      "effect": "Year-end deal → ~{deal_ye2026}%",
+      "effect": "Q1 deal → ~{deal_q12027}%",
       "tripwire": "tw_accept"
     },
     {
       "cond": "Iran ends strait tolls and permits, or declares Hormuz open to all shipping",
-      "effect": "Year-end deal → ~{deal_ye2026}%; comprehensive deal → ~{ye2026:comprehensive_deal}%",
+      "effect": "Q1 deal → ~{deal_q12027}%; comprehensive deal → ~{q12027:comprehensive_deal}%",
       "tripwire": "tw_strait_open"
     },
     {
       "cond": "Iran offers a concrete cut in enrichment capacity, in text or on the record",
-      "effect": "Year-end deal → ~{deal_ye2026}%; comprehensive deal → ~{ye2026:comprehensive_deal}%",
+      "effect": "Q1 deal → ~{deal_q12027}%; comprehensive deal → ~{q12027:comprehensive_deal}%",
       "tripwire": "tw_enrichment"
     }
   ],
@@ -26,7 +26,7 @@
     "rubio_met": 0
   },
   "deal_p": {
-    "ye2026": 10,
+    "q12027": 14,
     "ye2027": 35
   },
   "election_day": "2026-11-03"
