@@ -108,7 +108,7 @@ Hold Yemen's Red Sea coast; open war with Riyadh (Riyadh/Yanbu/Taif/Khamis Musha
 
 ## Deal Tracker (Oct 7)
 
-P(term | deal). P(deal) ≈ 14% by March 31, 35% by end-2027 (Vance, Oct 5–6: any deal needs a "meaningful" enrichment-capacity cut; −2 on Nov 3 after the confirmed US strike on Qeshm).
+P(term | deal). P(deal) ≈ 12% by March 31, 33% by end-2027 (Vance, Oct 5–6: any deal needs a "meaningful" enrichment-capacity cut; −2 on Nov 3 after the confirmed US strike on Qeshm).
 
 | Term                                                   | P   |
 | ------------------------------------------------------ | --- |
@@ -195,27 +195,27 @@ Resolved Dec 31 on the status as of the Dec 31 evening run (Adam: roll year end 
 
 | Scenario            | P   |
 | ------------------- | --- |
-| Limited war / Limbo | 53% |
-| Escalated war       | 17% |
-| MOU-style deal      | 21% |
-| Comprehensive deal  | 9%  |
+| Limited war / Limbo | 50% |
+| Escalated war       | 26% |
+| MOU-style deal      | 16% |
+| Comprehensive deal  | 8%  |
 
-The live horizon since Jan 1 (`q12027` in `odds.csv`, `scen_q12027_*` in `forecasts.csv`): the same four scenarios, resolved on the one in force on March 31, 2027. Starting odds are Adam's Dec 20 estimate (54/15/22/9, after weighing the March 19 funding deadline, the Democratic Congress seated Jan 3, the Dec 17 Epstein veto override and what past shutdowns show) with escalated +2 from limited and MOU-style for the Houthi strikes on Saudi energy sites (Dec 29) and Trump weighing a return to major strikes (Dec 30, decision reportedly by Jan 3). P(signed deal by March 31) 14% sits between comprehensive (9) and MOU + comprehensive (30): 9 comprehensive + about a quarter of MOU-style signed without a Rubio term; the rest of MOU-style is truces and interim arrangements. A gas spike above $4 in March would shift it toward a truce (about 50/14/27/9). Tripwires, bets and price lines all target this horizon.
+The live horizon since Jan 1 (`q12027` in `odds.csv`, `scen_q12027_*` in `forecasts.csv`): the same four scenarios, resolved on the one in force on March 31, 2027. Starting odds are Adam's Dec 20 estimate (54/15/22/9, after weighing the March 19 funding deadline, the Democratic Congress seated Jan 3, the Dec 17 Epstein veto override and what past shutdowns show) with escalated +2 from limited and MOU-style for the Houthi strikes on Saudi energy sites (Dec 29) and Trump weighing a return to major strikes (Dec 30, decision reportedly by Jan 3). P(signed deal by March 31) 12% sits between comprehensive (8) and MOU + comprehensive (24): 8 comprehensive + about a quarter of MOU-style signed without a Rubio term; the rest of MOU-style is truces and interim arrangements. A gas spike above $4 in March would shift it toward a truce (about 50/14/27/9). Jan 1 pm: the resumed US-Israeli campaign and Iran's salvos at Israel fired `tw_israel` and `tw_us_campaign` → 50/26/16/8, deal 12 (8 comprehensive + about a quarter of MOU-style). Tripwires, bets and price lines all target this horizon.
 
 ### Through End-2027 (added Nov 8)
 
 | Scenario            | P   |
 | ------------------- | --- |
 | Limited war / Limbo | 25% |
-| Escalated war       | 12% |
-| MOU-style deal      | 43% |
-| Comprehensive deal  | 20% |
+| Escalated war       | 15% |
+| MOU-style deal      | 41% |
+| Comprehensive deal  | 19% |
 
-Same four scenarios as year-end, resolved on the one in force on Dec 31, 2027 (`ye2027` in `odds.csv`, `scen_ye2027_*` in `forecasts.csv`). P(signed deal by end-2027) 35% sits between comprehensive (20) and MOU + comprehensive (63): 20 comprehensive + 15 signed without a Rubio term; the rest of MOU-style is truces and interim arrangements. Why a deal leans likelier over 2027: a Democratic Congress controls war funding from Jan 3 (the Dec 11 stopgap likely runs into early 2027, so the next one is a fight over war money), 2028 politics push Trump and Vance to settle before primaries, and the Iron Gate blockade raises Iran's cost of waiting. Escalated 12: the December lame duck is Trump's last free hand, and Israel could act alone. No price lines or tripwires target this horizon yet.
+Same four scenarios as year-end, resolved on the one in force on Dec 31, 2027 (`ye2027` in `odds.csv`, `scen_ye2027_*` in `forecasts.csv`). P(signed deal by end-2027) 33% sits between comprehensive (19) and MOU + comprehensive (60): 19 comprehensive + 14 signed without a Rubio term; the rest of MOU-style is truces and interim arrangements. Why a deal leans likelier over 2027: a Democratic Congress controls war funding from Jan 3 (the Dec 11 stopgap likely runs into early 2027, so the next one is a fight over war money), 2028 politics push Trump and Vance to settle before primaries, and the Iron Gate blockade raises Iran's cost of waiting. Escalated 15 (12 until Jan 1 pm, when the US and Israel resumed a major campaign and Iran fired on Israel): a campaign that reaches energy or civilian sites, or a Gulf hub out a week, is the path. Deal 33 (19 comprehensive + 14 signed without a Rubio term) since Jan 1 pm. No price lines or tripwires target this horizon yet.
 
 **Gas baseline (AAA, Oct 6):** national regular $4.37 (wk $4.48, mo $4.15); diesel $6.32 (record $6.53 9/22). NY state $4.47 / $6.52; NYC metro $4.55 / $6.73 (≈ +18¢ / +41¢ over national; the NYC lines use the latest gap from `gas.csv`). **2026 reference (AAA):** pre-war $2.98 (Feb 26); high $4.56 (May 21); July low $3.79; Sept peak $4.48 (Sept 24).
 **Gas mechanics:** rockets 2-4¢/day, feathers 1-1.5¢/day (~2.4¢ per $1/bbl); no-shock path → ~$4.10-4.25.
-**Q1 price lines (March 31; added Jan 1, `q1_*`, thresholds reset to today's prices):** gas <$3.25 ~12% · ≥$3.50 ~66% · ≥$3.75 ~40% · ≥$4.00 ~22%. Diesel <$4.25 ~18% · ≥$4.50 ~63% · ≥$4.75 ~42% · ≥$5.00 ~23%. Brent (May) <$75 ~26% · ≥$85 ~48% · ≥$95 ~29% · ≥$105 ~19%. JKM (May) <$14 ~16% · ≥$17 ~52% · ≥$20 ~33% · ≥$23 ~20%. Bands (`scenarios.csv` q12027): limited = forward 30 + strike round 15 + easing 8 (relative weights); gas centred on April RBOB + ~$1.00 (about $3.60, summer blend), diesel on April ULSD + ~$1.65 (about $4.60; the retail spread is still wide after the fall), Brent on the May contract (about $85; it is the front month on March 31, its last trading day) and JKM on May (about $18). Limited war: gas 3.50-3.90:30|3.65-4.15:15|3.30-3.70:8, diesel 4.45-4.95:30|4.65-5.25:15|4.25-4.70:8, Brent 73-99:30|81-109:15|65-91:8, JKM 14-22:30|16-25:15|12.5-20:8; escalated gas 4.00-4.70, Brent 105-135; MOU-style and comprehensive sit below. The five ranges per fuel don't overlap and sum to 100%. Brent and JKM recentre under the Nov 4 rule (now on the May contracts: shift when May drifts more than half the forward sub-band width, Brent $13, JKM $4); gas and diesel recentres need a proposal.
+**Q1 price lines (March 31; added Jan 1, `q1_*`, thresholds reset to today's prices):** gas <$3.25 ~10% · ≥$3.50 ~73% · ≥$3.75 ~53% · ≥$4.00 ~32%. Diesel <$4.25 ~15% · ≥$4.50 ~73% · ≥$4.75 ~53% · ≥$5.00 ~33%. Brent (May) <$75 ~21% · ≥$85 ~56% · ≥$95 ~39% · ≥$105 ~28%. JKM (May) <$14 ~13% · ≥$17 ~62% · ≥$20 ~44% · ≥$23 ~30% (Jan 1 pm, after the strikes; futures not yet reopened). Bands (`scenarios.csv` q12027): limited = forward 30 + strike round 15 + easing 8 (relative weights); gas centred on April RBOB + ~$1.00 ($3.75 on the Dec 31 settle, summer blend), diesel on April ULSD + ~$1.65 ($4.75; the retail spread is still wide after the fall), Brent on the May contract ($86.70 Dec 31; it is the front month on March 31, its last trading day) and JKM on May ($18.435 Dec 31), recentred every run. Limited war: gas 3.55-3.95:30|3.70-4.20:15|3.35-3.75:8, diesel 4.50-5.00:30|4.70-5.30:15|4.30-4.75:8, Brent 73.7-99.7:30|81.7-109.7:15|65.7-91.7:8, JKM 14.45-22.45:30|16.45-25.45:15|12.95-20.45:8; escalated gas 4.00-4.70, Brent 105-135; MOU-style and comprehensive sit below. The five ranges per fuel don't overlap and sum to 100%. Brent and JKM recentre under the Nov 4 rule (now on the May contracts: shift when May drifts more than half the forward sub-band width, Brent $13, JKM $4); gas and diesel recentres need a proposal.
 **Market cross-check:** January Brent settled $104.77 on Nov 2 (−7.6%, its lowest in about four weeks, as traders unwound the war premium); the year-end bands resolve on the February contract ($109.56 on Oct 30, CME). Dated Brent >$120 (Oct 2 floor) said physical was tighter than futures. Futures have faded every lull; supply recovery + G7 release cap upside.
 
 ### Live Tripwires
@@ -234,14 +234,13 @@ Registry and targets: `data/tripwires.csv`. Targets are moves from today's odds 
 - A Saudi STS-relay ship is hit in the Fujairah/Sohar STS zone → Q1 escalated +4.
 - Iran ends strait tolls and permits, or declares Hormuz open to all shipping (Rubio #2) → Q1 MOU-style +10, Q1 deal +7, Q1 comprehensive +4.
 - Iran offers a concrete cut in enrichment capacity (Vance's condition), in text or on the record → Q1 deal +6, Q1 comprehensive +4.
-- Direct Iran–Israel exchange: Iranian missiles or drones fired at Israel, or an Israeli strike inside Iran → Q1 escalated +4, Q1 MOU-style −3.
 - Houthis declare Bab el-Mandeb closed, or hit a non-Saudi ship in the strait (confirmed by UKMTO) → Q1 Brent (May) ≥$95 +12, Q1 gas ≥$3.75 +12.
-- US resumes a multi-day strike campaign on Iran (confirmed by CENTCOM, the Pentagon or the White House), the post-midterm wave Netanyahu is pressing for → Q1 escalated +5, Q1 MOU-style −2, Q1 deal −2.
+- An Iranian missile or drone knocks a major Gulf energy site offline (Ras Laffan, Abqaiq, Ras Tanura, Fujairah, the Yanbu terminal), confirmed by the host government, the operator or imagery → Q1 escalated +10, Q1 MOU-style −3.
 
 Retired Oct 7: the Kpler monthly (lands after Nov 3) and the separate carriers tripwire (merged into bombers). Nov 3: every armed tripwire that moved a Nov 3 number now moves the year-end odds or `ye_*` price lines instead. Jan 1: every armed tripwire that moved a year-end number now moves the Q1 odds or `q1_*` price lines instead, at the same size (`tw_bombers` drops its Blink #10 move, since Blink #10 resolved). Past tripwires sit in the dashboard's collapsed section.
 
 ### Structural
 
 - Hormuz back to ~20 mb/d (all liquids, monthly) by end-2026: resolved no
-- War-ending deal: 14% by March 31; 35% by end-2027 (by end-2026 resolved no)
-- Comprehensive nuclear deal in 2026: resolved no; any comprehensive (≥1 Rubio term) by March 31 ~9%
+- War-ending deal: 12% by March 31; 33% by end-2027 (by end-2026 resolved no)
+- Comprehensive nuclear deal in 2026: resolved no; any comprehensive (≥1 Rubio term) by March 31 ~8%

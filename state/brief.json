@@ -1,8 +1,13 @@
 {
   "updated": "2027-01-01",
   "headline": "Iran War Odds Through March 31",
-  "status": "The live odds now run to March 31, 2027, where they stand at limited war 53%, escalated 17%, MOU-style 21% and comprehensive 9%; year end resolved as limited war, and a second tab follows the same scenarios to the end of 2027. Trump met his national security team at Mar-a-Lago on Dec. 30 to weigh a return to major strikes, but on Dec. 31 he said Iran has been misbehaving and that new attacks are not imminent, and US Central Command called overnight Iranian reports of American strikes fake news; Iran's army has vowed an immediate and unlimited response to any attack. A new US campaign on military targets alone would still count as limited war; strikes on Iranian energy or civilian sites, ground forces in Iran or a Gulf export hub knocked out for a week would make it escalated. Tanker attacks keep spreading, with a tanker hit off Oman's Sohar on Dec. 31, three crew missing from the supertanker Al Faya after an attack in the strait on Jan. 1, and Iran's forces claiming a steady stream of unnamed tankers mined, but they move no odds because none is a named, confirmed Iranian claim or a hit on a Saudi relay ship, and Kpler's weekly data still show about 70% of prewar oil flowing through Hormuz. The Houthis have claimed strikes on Saudi energy sites and ordered ships away from seven Saudi Red Sea ports, which would fire the East-West tripwire only if Yanbu loadings stop for three days. On diplomacy, Tehran still rejects the US order of steps, and its plan to host six regional foreign ministers next week, including the mediators Qatar and Pakistan, is a step short of direct talks. The March 19 funding deadline and the Democratic Congress seated Jan. 3 are the main pressures toward a truce before March 31, and through 2027 the odds lean toward a thin deal.",
+  "status": "The US and Israel resumed major strikes on Iran on the evening of Jan. 1, hitting missile, drone, nuclear and suspected chemical-weapons sites and, sources say, targeting Supreme Leader Mojtaba Khamenei; US Central Command says major combat operations against the IRGC are ongoing, and Iran has fired missile salvos at Israel and toward Jordan and the UAE. That fires the Israel and US-campaign tripwires: the end-of-Q1 odds now stand at limited war 50%, escalated 26%, MOU-style 16% and comprehensive 8%, and a signed deal by March 31 at 12%. The campaign itself still counts as limited war, because a US source says energy infrastructure is being spared for fear of escalation; it becomes escalated if the US or Israel hits Iranian energy or civilian sites, or if Iran knocks a Gulf export hub out for a week, and Trump has warned that Iran's own infrastructure will be obliterated if it strikes regional energy, which US intelligence expects it to try. Tanker attacks around Hormuz continue, though Kpler's weekly data still showed about 70% of prewar oil moving through the strait before the strikes. On the other side of the ledger, Saudi Arabia is pressing for a return to Qatari and Pakistani mediation, and the Democratic leaders who take over Congress on Jan. 3 vow binding legislation to end the war; through 2027 the odds still lean toward a thin deal.",
   "bets": [
+    {
+      "cond": "An Iranian missile or drone knocks a major Gulf energy site offline",
+      "effect": "Q1 escalated → ~{q12027:escalated_war}%",
+      "tripwire": "tw_gulf_energy"
+    },
     {
       "cond": "Iran accepts US sequencing, or round two is set with text",
       "effect": "Q1 deal → ~{deal_q12027}%",
@@ -12,11 +17,6 @@
       "cond": "Iran ends strait tolls and permits, or declares Hormuz open to all shipping",
       "effect": "Q1 deal → ~{deal_q12027}%; comprehensive deal → ~{q12027:comprehensive_deal}%",
       "tripwire": "tw_strait_open"
-    },
-    {
-      "cond": "Iran offers a concrete cut in enrichment capacity, in text or on the record",
-      "effect": "Q1 deal → ~{deal_q12027}%; comprehensive deal → ~{q12027:comprehensive_deal}%",
-      "tripwire": "tw_enrichment"
     }
   ],
   "blink10": {
@@ -26,8 +26,8 @@
     "rubio_met": 0
   },
   "deal_p": {
-    "q12027": 14,
-    "ye2027": 35
+    "q12027": 12,
+    "ye2027": 33
   },
   "election_day": "2026-11-03"
 }
