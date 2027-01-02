@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "headline": "Iran War Odds Through March 31",
-  "status": "The US and Israel resumed major strikes on Iran on the evening of Jan. 1, hitting missile, drone, nuclear and suspected chemical-weapons sites and, sources say, targeting Supreme Leader Mojtaba Khamenei; US Central Command says major combat operations against the IRGC are ongoing, and Iran has fired missile salvos at Israel and toward Jordan and the UAE. That fires the Israel and US-campaign tripwires: the end-of-Q1 odds now stand at limited war 50%, escalated 26%, MOU-style 16% and comprehensive 8%, and a signed deal by March 31 at 12%. The campaign itself still counts as limited war, because a US source says energy infrastructure is being spared for fear of escalation; it becomes escalated if the US or Israel hits Iranian energy or civilian sites, or if Iran knocks a Gulf export hub out for a week, and Trump has warned that Iran's own infrastructure will be obliterated if it strikes regional energy, which US intelligence expects it to try. Tanker attacks around Hormuz continue, though Kpler's weekly data still showed about 70% of prewar oil moving through the strait before the strikes. On the other side of the ledger, Saudi Arabia is pressing for a return to Qatari and Pakistani mediation, and the Democratic leaders who take over Congress on Jan. 3 vow binding legislation to end the war; through 2027 the odds still lean toward a thin deal.",
+  "status": "The US and Israel pressed on with major strikes on Iran on Jan. 2, hitting the Fordow, Natanz and Isfahan nuclear sites and killing the security officials Saeed Jalili and Ali Bagheri Kani; Trump puts the odds that Supreme Leader Mojtaba Khamenei was killed at 50-50 or better. The campaign also destroyed two bridges on the Tabriz-Urmia highway, verified on video by CNN, and Iran says petrochemical plants at Abadan and Mahshahr were hit. Strikes on Iranian civilian infrastructure are the escalated step in the scenario definition, so unless a truce or deal is in force on March 31 the quarter most likely resolves escalated: the end-of-Q1 odds now stand at limited war 20%, escalated 57%, MOU-style 16% and comprehensive 7%, and a signed deal by March 31 at 11%, held short of full weight until the US or Israel confirms the targets. Iran has fired missiles and drones at Israel and at Kuwait, Qatar, the UAE and Saudi Arabia, and the Revolutionary Guards have banned tankers from docking at Gulf and Gulf of Oman terminals from 5 p.m. Tehran time, calling any port that loads them a target; QatarEnergy has suspended operations at Ras Laffan and Mesaieed. An Iranian hit that knocks a Gulf energy site offline is the next step to watch. Trump calls the campaign a closing blow, and the Democratic leaders who take over Congress on Jan. 3 vow to end the war, which keeps a truce later in the quarter possible and a thin deal the likeliest outcome through 2027.",
   "bets": [
     {
       "cond": "An Iranian missile or drone knocks a major Gulf energy site offline",
@@ -26,8 +26,8 @@
     "rubio_met": 0
   },
   "deal_p": {
-    "q12027": 12,
-    "ye2027": 33
+    "q12027": 11,
+    "ye2027": 31
   },
   "election_day": "2026-11-03"
 }

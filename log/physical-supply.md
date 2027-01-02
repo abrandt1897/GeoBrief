@@ -260,3 +260,11 @@ Kpler data cited by The National on Dec. 30 put total clearance through the Stra
 - That is little changed from 11.9 Mbd in the week to Dec. 22, so flows have held near 70% of prewar through the late-December mine and projectile attacks around Khasab, Kumzar and Fujairah.
 - There is no Kpler Gulf total for the same week; the latest is the preliminary 73% (about 17.0 Mbd) for the week to Dec. 14.
 - No East-West or Yanbu reading has surfaced since Kpler's "under 3 Mbd" note of Nov. 20; the Houthis' claimed strike on an Aramco pumping station east of Yanbu on Dec. 29 is unconfirmed, and nothing yet shows Yanbu loadings stopped.
+
+## Kpler: Hormuz clearance 10.9 Mbd and Gulf exports 18.9 Mbd in the week to Dec. 29 (Jan 2)
+
+Kpler's own media briefing of Dec. 31 (also cited by The National on Jan. 2) put total Hormuz clearance at an average 10.9 Mbd in the seven days to Dec. 29, nearly two thirds of the 17.1 Mbd prewar level, on the same Total Hormuz Clearance basis as the readings of Dec. 9 to 27, and total Gulf oil exports including the Fujairah and Oman terminals and the Red Sea at 18.9 Mbd, about 81% of the 23.3 Mbd prewar level.
+
+- The daily reading fell to 2 Mbd on Dec. 28 and 29, before the US-Israeli strikes resumed; Kpler's latest days are preliminary and usually settle 1.5 to 2 times higher, so the weekly dip from 11.7 Mbd may be revised away.
+- The pipelines and bypass terminals carried about 8 Mbd, with Fujairah and Oman terminal loadings at 4.9 Mbd and Saudi and unattributed Red Sea loadings at 3.1 Mbd, which puts the East-West line at about 4.1 Mbd under the loadings-plus-1.0 rule.
+- These figures predate the Jan. 2 IRGC ban on tankers docking at Gulf and Gulf of Oman terminals and QatarEnergy's suspension of Ras Laffan and Mesaieed, so the next week's reading is the one that will show the strikes.

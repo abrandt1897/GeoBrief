@@ -46,7 +46,7 @@ test("renders headline, scenario table, dispatches and ticker without errors", a
   // The countdown depends on the reader's date: to March 31, the end of Q1 2027.
   await expect(page.locator("#dateline")).toHaveText(/^Updated .+ · (\d+ days? to March 31|March 31( has passed)?)$/);
   await expect(page.locator("#ye-body tr")).toHaveCount(4);
-  await expect(page.locator("#ye-body tr").first()).toContainText("Limited war / Limbo");
+  await expect(page.locator("#ye-body")).toContainText("Limited war / Limbo");
   await expect(page.locator("#disp .disp-day")).toHaveCount(5);
   await expect(page.locator("#ticker")).toContainText("ESCALATED WAR BY MAR. 31");
   await expect(page.locator("#ticker")).toContainText("AAA NATIONAL");
